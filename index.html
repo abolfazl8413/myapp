@@ -8,23 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-<!-- Material Web (Material Design 3) components via CDN -->
-<script type="importmap">
-{"imports":{"@material/web/":"https://esm.run/@material/web/"}}
-</script>
-<script type="module">
-import '@material/web/button/filled-button.js';
-import '@material/web/button/filled-tonal-button.js';
-import '@material/web/button/outlined-button.js';
-import '@material/web/button/elevated-button.js';
-import '@material/web/iconbutton/icon-button.js';
-import '@material/web/navigationbar/navigation-bar.js';
-import '@material/web/navigationbar/navigation-tab.js';
-import '@material/web/textfield/filled-text-field.js';
-import '@material/web/card/elevated-card.js';
-import '@material/web/divider/divider.js';
-</script>
+<!-- Pure-CSS Material Design 3: no component library, no JS CDN. -->
+<!-- Every M3 component below is plain HTML + CSS, so it renders -->
+<!-- identically online and offline (including in Iran). -->
 <style>
 /* ============ Material Design 3 tokens (dark baseline, Telegram themeParams override below) ============ */
 :root{
@@ -53,7 +39,7 @@ import '@material/web/divider/divider.js';
 html,body{margin:0;padding:0}
 body{
   font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--md-sys-color-on-surface);
-  min-height:100vh;min-height:100dvh;padding-bottom:104px;
+  min-height:100vh;min-height:100dvh;padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px));
   /* subtle gradient backdrop so the glass panels have something to blur */
   background:
     radial-gradient(120% 60% at 85% -5%,rgba(124,92,255,.28),transparent 60%),
@@ -62,11 +48,10 @@ body{
     var(--md-sys-color-surface);
   background-attachment:fixed;
 }
-.material-symbols-rounded{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;
-  font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;
-  white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24}
+/* Inline SVG icons (never depend on a webfont loading) */
+svg.ic{width:24px;height:24px;flex:none;display:inline-block;vertical-align:middle}
 h2{font-size:20px;font-weight:700;margin:6px 0 12px;letter-spacing:0}
-h2 .material-symbols-rounded{vertical-align:-5px;margin-inline-end:6px;color:var(--md-sys-color-primary)}
+h2 svg.ic{width:22px;height:22px;vertical-align:-5px;margin-inline-end:6px;color:var(--md-sys-color-primary)}
 .hint{color:var(--muted);font-size:13.5px;line-height:1.9}
 .big{font-size:15px;line-height:2}
 .center{text-align:center}
@@ -84,61 +69,80 @@ header p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
   border-radius:16px;padding:10px 8px;text-align:center;font-size:12.5px;color:var(--muted);
   box-shadow:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15)}
 .pill b{display:block;font-size:18px;color:var(--gold);margin-top:2px}
-.pill .material-symbols-rounded{font-size:18px;vertical-align:-4px;color:var(--md-sys-color-primary)}
+.pill svg.ic{width:18px;height:18px;vertical-align:-4px;color:var(--md-sys-color-primary)}
 
 main{padding:16px 16px 8px;max-width:600px;margin:0 auto;width:100%}
 .tab{display:none}
 .tab.active{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ============ M3 cards / buttons (native + Material Web fallback) ============ */
+/* ============ M3 cards / buttons — pure CSS, no library ============ */
 .card{background:var(--md-sys-color-surface-container);border:1px solid var(--md-sys-color-outline-variant);
-  border-radius:24px;padding:16px;margin-bottom:14px;
+  border-radius:16px;padding:16px;margin-bottom:14px;
   box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15)}
-md-filled-button,md-filled-tonal-button,md-outlined-button,md-elevated-button{
-  /* fallback look if the CDN module has not loaded yet / is offline */
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
-  padding:0 24px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;
-  cursor:pointer;border:0;--md-filled-button-container-color:var(--md-sys-color-primary);
-  --md-filled-button-label-text-color:var(--md-sys-color-on-primary);
-  --md-filled-tonal-button-container-color:var(--md-sys-color-secondary-container);
-  --md-filled-tonal-button-label-text-color:var(--md-sys-color-on-secondary-container);
-  --md-outlined-button-outline-color:var(--md-sys-color-outline);
-  --md-outlined-button-label-text-color:var(--md-sys-color-on-surface);
-}
-md-filled-button{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
-md-filled-tonal-button{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
-md-outlined-button{background:transparent;color:var(--md-sys-color-on-surface);border:1px solid var(--md-sys-color-outline)}
-md-filled-button:active,md-filled-tonal-button:active,md-outlined-button:active{transform:scale(.97)}
-md-filled-button[disabled],md-filled-tonal-button[disabled],md-outlined-button[disabled]{opacity:.5}
+/* M3 buttons: height 40px, fully rounded (20px), label-large */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;min-height:40px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:700;line-height:20px;letter-spacing:.1px;
+  transition:transform .12s ease,box-shadow .15s ease,background .15s ease;user-select:none;-webkit-user-select:none}
+.btn:active{transform:scale(.97)}
+.btn svg.ic{width:18px;height:18px}
+.btn-filled{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);
+  box-shadow:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15)}
+.btn-filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15)}
+.btn-tonal{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.btn-outlined{background:transparent;color:var(--md-sys-color-primary);
+  border:1px solid var(--md-sys-color-outline);box-shadow:none}
+.btn-text{background:transparent;color:var(--md-sys-color-primary);padding:0 12px;box-shadow:none}
+.btn[disabled]{opacity:.38;pointer-events:none}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-md-filled-text-field{width:100%;--md-filled-text-field-container-color:var(--md-sys-color-surface-container-high);
-  --md-filled-text-field-input-text-color:var(--md-sys-color-on-surface);
-  --md-filled-text-field-label-text-color:var(--md-sys-color-on-surface-variant);
-  --md-filled-text-field-focus-label-text-color:var(--md-sys-color-primary);
-  --md-filled-text-field-active-indicator-color:var(--md-sys-color-primary)}
-md-filled-text-field::part(input){text-align:center;font-size:18px}
+/* M3 ripple (ink span injected by JS on pointerdown) */
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.14;
+  transform:scale(0);animation:ripple-in .6s ease-out forwards}
+@keyframes ripple-in{to{transform:scale(1);opacity:0}}
+/* M3 filled text field */
+.textfield{position:relative;width:100%;background:var(--md-sys-color-surface-container-highest);
+  border-radius:4px 4px 0 0;text-align:right}
+.textfield input{width:100%;height:56px;border:0;outline:0;background:transparent;
+  color:var(--md-sys-color-on-surface);font-family:inherit;font-size:18px;text-align:center;padding:20px 16px 6px}
+.textfield label{position:absolute;top:18px;right:16px;color:var(--md-sys-color-on-surface-variant);
+  font-size:16px;pointer-events:none;transition:all .15s ease}
+.textfield input:focus ~ label,.textfield input:not(:placeholder-shown) ~ label{
+  top:7px;font-size:12px;color:var(--md-sys-color-primary)}
+.textfield .tf-indicator{position:absolute;bottom:0;right:0;left:0;height:1px;
+  background:var(--md-sys-color-on-surface-variant);transition:background .15s ease}
+.textfield:focus-within .tf-indicator{height:2px;background:var(--md-sys-color-primary)}
+/* M3 chips */
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;
+  background:var(--md-sys-color-surface-container-high);border:1px solid var(--md-sys-color-outline-variant);
+  font-size:13px;font-weight:500;color:var(--md-sys-color-on-surface)}
+.chip b{color:var(--gold)}
 
-/* ============ M3 navigation bar (bottom) ============ */
-md-navigation-bar{
-  position:fixed;bottom:0;left:0;right:0;z-index:30;
-  --md-navigation-bar-container-color:color-mix(in srgb,var(--md-sys-color-surface-container) 92%,transparent);
-  --md-navigation-bar-active-indicator-color:var(--md-sys-color-secondary-container);
-  --md-navigation-bar-active-label-text-color:var(--md-sys-color-on-surface);
-  --md-navigation-bar-inactive-label-text-color:var(--md-sys-color-on-surface-variant);
-  --md-navigation-bar-icon-color:var(--md-sys-color-on-surface-variant);
-  --md-navigation-bar-active-icon-color:var(--md-sys-color-on-secondary-container);
-  padding-bottom:env(safe-area-inset-bottom);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-top:1px solid var(--md-sys-color-outline-variant);
-}
-/* fallback if the component script fails: plain flex nav */
-md-navigation-bar:not(:defined){display:flex}
-md-navigation-tab:not(:defined){flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:8px 2px;font-size:11px;color:var(--muted);cursor:pointer;font-family:inherit}
-md-navigation-tab:not(:defined)[active]{color:var(--md-sys-color-primary)}
-md-navigation-tab .nav-ic{font-size:24px;line-height:1}
-md-navigation-tab .nav-ic.pawn{font-size:22px}
+/* ============ M3 navigation bar (bottom) — pure CSS, per M3 spec ============ */
+/* Fixed to viewport bottom, surface-container bg, 80px + safe-area, */
+ /* 6 destinations (one per tab), active pill indicator 64x32 secondary-container. */
+.m3-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;
+  display:flex;justify-content:space-evenly;align-items:stretch;
+  height:calc(80px + env(safe-area-inset-bottom, 0px));
+  padding:0 2px env(safe-area-inset-bottom, 0px);
+  background:color-mix(in srgb,var(--md-sys-color-surface-container) 94%,transparent);
+  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  border-top:1px solid var(--md-sys-color-outline-variant)}
+.nav-dest{position:relative;overflow:hidden;flex:1;min-width:0;max-width:96px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:transparent;border:0;cursor:pointer;font-family:inherit;padding:6px 0 4px;
+  color:var(--md-sys-color-on-surface-variant);transition:transform .12s ease}
+.nav-dest:active{transform:scale(.96)}
+.nav-indicator{display:grid;place-items:center;width:64px;height:32px;border-radius:999px;
+  color:var(--md-sys-color-on-surface-variant);transition:background .18s ease,color .18s ease}
+.nav-indicator svg.ic{width:24px;height:24px}
+.nav-dest.active .nav-indicator{background:var(--md-sys-color-secondary-container);
+  color:var(--md-sys-color-on-secondary-container)}
+.nav-dest.active .nav-indicator svg.ic{stroke-width:2.3}
+.nav-label{font-size:10.5px;font-weight:500;line-height:14px;white-space:nowrap;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis}
+.nav-dest.active .nav-label{color:var(--md-sys-color-on-surface);font-weight:700}
+.nav-dest.active .nav-label.tight{font-size:10px}
 
 /* ============ CHESS — glassmorphism panel + strict grid board ============ */
 .glass{
@@ -183,7 +187,7 @@ md-navigation-tab .nav-ic.pawn{font-size:22px}
 
 /* ============ RPS ============ */
 .hands{display:flex;justify-content:center;gap:12px;margin:14px 0;flex-wrap:wrap}
-.handbtn{font-size:48px;background:var(--md-sys-color-surface-container-high);border:2px solid var(--md-sys-color-outline-variant);
+.handbtn{position:relative;overflow:hidden;font-size:48px;background:var(--md-sys-color-surface-container-high);border:2px solid var(--md-sys-color-outline-variant);
   border-radius:24px;width:88px;height:88px;min-width:88px;min-height:88px;cursor:pointer;color:var(--text);
   display:grid;place-items:center;transition:transform .12s ease,border-color .12s ease,background .12s ease}
 .handbtn:active{transform:scale(.93);border-color:var(--md-sys-color-primary)}
@@ -198,7 +202,7 @@ md-navigation-tab .nav-ic.pawn{font-size:22px}
 .scoreboard b{color:var(--gold)}
 
 /* ============ Quiz ============ */
-.opt{display:flex;width:100%;text-align:right;align-items:center;background:var(--md-sys-color-secondary-container);
+.opt{position:relative;overflow:hidden;display:flex;width:100%;text-align:right;align-items:center;background:var(--md-sys-color-secondary-container);
   border:1px solid var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-secondary-container);
   border-radius:16px;padding:14px 16px;font-family:inherit;font-size:15px;font-weight:500;margin:8px 0;
   cursor:pointer;min-height:52px;transition:transform .1s ease}
@@ -218,7 +222,7 @@ md-navigation-tab .nav-ic.pawn{font-size:22px}
 .msg.me{margin-right:auto;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);border-bottom-left-radius:4px}
 .msg.bot{margin-left:auto;background:var(--md-sys-color-surface-container-highest);border-bottom-right-radius:4px}
 .sample-label{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px}
-a.tgbtn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:#229ED9;color:#fff;
+a.tgbtn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:#229ED9;color:#fff;
   text-decoration:none;border-radius:999px;padding:14px 20px;font-weight:900;font-size:16px;margin-top:12px;min-height:52px;
   box-shadow:0 2px 8px rgba(34,158,217,.4)}
 a.tgbtn:active{transform:scale(.97)}
@@ -235,9 +239,9 @@ a.tgbtn:active{transform:scale(.97)}
   <h1>🎮 مینی‌اپ بازی ایرنا</h1>
   <p>بازی‌های ایرنا — داخل تلگرام، بدون نیاز به نصب</p>
   <div class="scorebar">
-    <div class="pill"><span class="material-symbols-rounded">trophy</span> امتیاز کل شما<b id="totalScore">۰</b></div>
-    <div class="pill"><span class="material-symbols-rounded">sports_esports</span> بازی‌های برده‌شده<b id="totalWins">۰</b></div>
-    <div class="pill"><span class="material-symbols-rounded">smart_toy</span> ربات<b>@irnairanabot</b></div>
+    <div class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17.5V21"/><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.4 2c.3 1.9 1.8 3.3 3.9 3.4M17 6h2.5a1.5 1.5 0 0 1 1.4 2c-.3 1.9-1.8 3.3-3.9 3.4"/></svg> امتیاز کل شما<b id="totalScore">۰</b></div>
+    <div class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.4" r="1" fill="currentColor" stroke="none"/></svg> بازی‌های برده‌شده<b id="totalWins">۰</b></div>
+    <div class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10" rx="2.5"/><path d="M12 8.5V4.5M8.5 4.5h7"/><circle cx="9.3" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/></svg> ربات<b>@irnairanabot</b></div>
   </div>
 </header>
 
@@ -248,7 +252,7 @@ a.tgbtn:active{transform:scale(.97)}
   <div class="glass">
     <div class="status">
       <span class="turn" id="chessTurn">نوبت: شما (سفید) <span class="dotlive"></span></span>
-      <md-filled-tonal-button onclick="newChessGame()"><span class="material-symbols-rounded" slot="icon">refresh</span>بازی جدید</md-filled-tonal-button>
+      <button class="btn btn-tonal" onclick="newChessGame()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/></svg>بازی جدید</button>
     </div>
     <div class="board-wrap"><div class="board" id="board" role="grid" aria-label="صفحه شطرنج"></div></div>
     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px">
@@ -264,10 +268,10 @@ a.tgbtn:active{transform:scale(.97)}
 
 <!-- ============ RPS ============ -->
 <section class="tab" id="tab-rps">
-  <h2><span class="material-symbols-rounded">sports_esports</span>سنگ، کاغذ، قیچی</h2>
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.4" r="1" fill="currentColor" stroke="none"/></svg>سنگ، کاغذ، قیچی</h2>
   <div class="card center">
     <p class="big">بهترین از ۳ دور — هر کس زودتر به ۲ برسد برنده است.<br>دستت را انتخاب کن؛ انتخاب ربات مخفی می‌ماند تا شمارش تمام شود!</p>
-    <div class="scoreboard"><span>تو: <b id="rpsYou">۰</b></span><span>دور <b id="rpsRound">۱</b></span><span>ربات: <b id="rpsBot">۰</b></span></div>
+    <div class="scoreboard"><span class="chip">تو: <b id="rpsYou">۰</b></span><span class="chip">دور <b id="rpsRound">۱</b></span><span class="chip">ربات: <b id="rpsBot">۰</b></span></div>
     <div class="countdown" id="rpsCount">؟</div>
     <div class="reveal">
       <div class="side"><div class="big-hand" id="rpsYouHand">❓</div><div>تو</div></div>
@@ -281,20 +285,20 @@ a.tgbtn:active{transform:scale(.97)}
     </div>
     <p class="hint">✊ سنگ &nbsp; ✋ کاغذ &nbsp; ✌️ قیچی</p>
     <p id="rpsResult" class="big" style="font-weight:700"></p>
-    <div class="btn-row"><md-filled-tonal-button onclick="rpsReset()"><span class="material-symbols-rounded" slot="icon">replay</span>دوباره</md-filled-tonal-button></div>
+    <div class="btn-row"><button class="btn btn-tonal" onclick="rpsReset()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg>دوباره</button></div>
   </div>
 </section>
 
 <!-- ============ GUESS ============ -->
 <section class="tab" id="tab-guess">
-  <h2><span class="material-symbols-rounded">pin</span>حدس عدد (۱ تا ۱۰۰)</h2>
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>حدس عدد (۱ تا ۱۰۰)</h2>
   <div class="card center">
     <p class="big">من یک عدد بین ۱ تا ۱۰۰ در ذهنم دارم. حدس بزن!</p>
-    <md-filled-text-field id="guessInput" type="number" label="عدد را بنویس..." inputmode="numeric" min="1" max="100"></md-filled-text-field>
+    <div class="textfield"><input id="guessInput" type="number" inputmode="numeric" min="1" max="100" placeholder=" " autocomplete="off"><label for="guessInput">عدد را بنویس...</label><span class="tf-indicator"></span></div>
     <div style="height:14px"></div>
     <div class="btn-row">
-      <md-filled-button onclick="doGuess()">حدس بزن</md-filled-button>
-      <md-filled-tonal-button onclick="newGuessGame()"><span class="material-symbols-rounded" slot="icon">refresh</span>بازی جدید</md-filled-tonal-button>
+      <button class="btn btn-filled" onclick="doGuess()">حدس بزن</button>
+      <button class="btn btn-tonal" onclick="newGuessGame()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/></svg>بازی جدید</button>
     </div>
     <p id="guessHint" class="big" style="font-weight:700;margin-top:14px"></p>
     <p class="muted">تعداد تلاش‌ها: <b id="guessCount">۰</b></p>
@@ -303,36 +307,36 @@ a.tgbtn:active{transform:scale(.97)}
 
 <!-- ============ QUIZ ============ -->
 <section class="tab" id="tab-quiz">
-  <h2><span class="material-symbols-rounded">quiz</span>کوئیز اطلاعات عمومی</h2>
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none"/></svg>کوئیز اطلاعات عمومی</h2>
   <div class="card">
     <div style="display:flex;justify-content:space-between"><b id="quizProgress">سوال ۱ از ۸</b><b>امتیاز: <span id="quizScore">۰</span></b></div>
     <p class="big" id="quizQ" style="font-weight:700"></p>
     <div id="quizOpts"></div>
     <p id="quizFeedback" class="big"></p>
     <div class="center">
-      <md-filled-tonal-button id="quizNext" style="display:none" onclick="quizNext()">سوال بعد ←</md-filled-tonal-button>
-      <md-filled-button id="quizRestart" style="display:none" onclick="quizStart()"><span class="material-symbols-rounded" slot="icon">replay</span>شروع دوباره</md-filled-button>
+      <button class="btn btn-tonal" id="quizNext" style="display:none" onclick="quizNext()">سوال بعد ←</button>
+      <button class="btn btn-filled" id="quizRestart" style="display:none" onclick="quizStart()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg>شروع دوباره</button>
     </div>
   </div>
 </section>
 
 <!-- ============ DICE ============ -->
 <section class="tab" id="tab-dice">
-  <h2><span class="material-symbols-rounded">casino</span>تاس</h2>
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg>تاس</h2>
   <div class="card center">
     <div class="dice" id="diceFace">🎲</div>
     <p class="big" id="diceResult">روی دکمه بزن و تاس بنداز!</p>
-    <md-filled-button onclick="rollDice()"><span class="material-symbols-rounded" slot="icon">casino</span>تاس بنداز</md-filled-button>
+    <button class="btn btn-filled" onclick="rollDice()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg>تاس بنداز</button>
     <p class="muted">بهترین پرتاب تو: <b id="diceBest">—</b></p>
   </div>
 </section>
 
 <!-- ============ AI CHAT ============ -->
 <section class="tab" id="tab-chat">
-  <h2><span class="material-symbols-rounded">smart_toy</span>چت هوش مصنوعی</h2>
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10" rx="2.5"/><path d="M12 8.5V4.5M8.5 4.5h7"/><circle cx="9.3" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/></svg>چت هوش مصنوعی</h2>
   <div class="card">
     <p class="big">چت زنده با هوش مصنوعی <b>داخل خود تلگرام</b> و با ربات <b>@irnairanabot</b> انجام می‌شود — نه اینجا. برای شروع گفتگو، روی دکمه زیر بزن تا ربات در تلگرام باز شود و پیامت را بفرست.</p>
-    <a class="tgbtn" href="https://t.me/irnairanabot" target="_blank"><span class="material-symbols-rounded">send</span>باز کردن چت با @irnairanabot در تلگرام</a>
+    <a class="tgbtn" href="https://t.me/irnairanabot" target="_blank"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 14.8 21.5l-3.8-8.5-8.5-3.8 19-6.7Z"/></svg>باز کردن چت با @irnairanabot در تلگرام</a>
     <p class="hint" style="margin-top:12px">در چت تلگرام می‌توانی سوال بپرسی، متن بخواهی، ترجمه بگیری و با هوش مصنوعی گفتگو کنی. پاسخ‌ها همان‌جا در تلگرام برایت می‌آیند.</p>
     <div class="sample-label">▼ نمونه گفتگو (فقط نمونه نمایشی — پاسخ زنده نیست)</div>
     <div class="sample">
@@ -346,26 +350,26 @@ a.tgbtn:active{transform:scale(.97)}
 </section>
 </main>
 
-<md-navigation-bar id="mainNav">
-  <md-navigation-tab active label="شطرنج" onclick="showTab('chess',this)">
-    <span class="nav-ic pawn" slot="active-icon">♟</span><span class="nav-ic pawn" slot="inactive-icon">♟</span>
-  </md-navigation-tab>
-  <md-navigation-tab label="سنگ کاغذ قیچی" onclick="showTab('rps',this)">
-    <span class="material-symbols-rounded nav-ic" slot="active-icon">sports_esports</span><span class="material-symbols-rounded nav-ic" slot="inactive-icon">sports_esports</span>
-  </md-navigation-tab>
-  <md-navigation-tab label="حدس عدد" onclick="showTab('guess',this)">
-    <span class="material-symbols-rounded nav-ic" slot="active-icon">pin</span><span class="material-symbols-rounded nav-ic" slot="inactive-icon">pin</span>
-  </md-navigation-tab>
-  <md-navigation-tab label="کوئیز" onclick="showTab('quiz',this)">
-    <span class="material-symbols-rounded nav-ic" slot="active-icon">quiz</span><span class="material-symbols-rounded nav-ic" slot="inactive-icon">quiz</span>
-  </md-navigation-tab>
-  <md-navigation-tab label="تاس" onclick="showTab('dice',this)">
-    <span class="material-symbols-rounded nav-ic" slot="active-icon">casino</span><span class="material-symbols-rounded nav-ic" slot="inactive-icon">casino</span>
-  </md-navigation-tab>
-  <md-navigation-tab label="چت هوش مصنوعی" onclick="showTab('chat',this)">
-    <span class="material-symbols-rounded nav-ic" slot="active-icon">smart_toy</span><span class="material-symbols-rounded nav-ic" slot="inactive-icon">smart_toy</span>
-  </md-navigation-tab>
-</md-navigation-bar>
+<nav class="m3-nav" id="mainNav" aria-label="منوی اصلی">
+  <button class="nav-dest active" data-tab="chess" onclick="showTab('chess',this)" aria-label="شطرنج">
+    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6Z" fill="currentColor" stroke="none"/><path d="M11 7.5h2l.8 2.4c.6.35 1.9 1.05 2.35 2.05.3.65.15 1.35-.35 1.85H8.2c-.5-.5-.65-1.2-.35-1.85.45-1 1.75-1.7 2.35-2.05L11 7.5Z" fill="currentColor" stroke="none"/><path d="M7.2 17.5h9.6l.75 2.3a1.4 1.4 0 0 1-1.33 1.8H7.78a1.4 1.4 0 0 1-1.33-1.8l.75-2.3Z" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">شطرنج</span>
+  </button>
+  <button class="nav-dest" data-tab="rps" onclick="showTab('rps',this)" aria-label="سنگ کاغذ قیچی">
+    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.4" r="1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">سنگ‌کاغذقیچی</span>
+  </button>
+  <button class="nav-dest" data-tab="guess" onclick="showTab('guess',this)" aria-label="حدس عدد">
+    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">حدس عدد</span>
+  </button>
+  <button class="nav-dest" data-tab="quiz" onclick="showTab('quiz',this)" aria-label="کوئیز">
+    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">کوئیز</span>
+  </button>
+  <button class="nav-dest" data-tab="dice" onclick="showTab('dice',this)" aria-label="تاس">
+    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">تاس</span>
+  </button>
+  <button class="nav-dest" data-tab="chat" onclick="showTab('chat',this)" aria-label="هوش مصنوعی">
+    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10" rx="2.5"/><path d="M12 8.5V4.5M8.5 4.5h7"/><circle cx="9.3" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/></svg></span><span class="nav-label">هوش‌مصنوعی</span>
+  </button>
+</nav>
 
 <script>
 /* ---------- Telegram WebApp (latest features) ---------- */
@@ -418,11 +422,11 @@ const TAB_IDS=['chess','rps','guess','quiz','dice','chat'];
 function showTab(id,btn){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
-  document.querySelectorAll('md-navigation-tab').forEach(b=>b.removeAttribute('active'));
-  const tabs=document.querySelectorAll('md-navigation-tab');
+  document.querySelectorAll('.nav-dest').forEach(b=>b.classList.remove('active'));
+  const tabs=document.querySelectorAll('.nav-dest');
   const idx=TAB_IDS.indexOf(id);
-  if(tabs[idx])tabs[idx].setAttribute('active','');
-  if(btn&&btn.setAttribute)btn.setAttribute('active','');
+  if(tabs[idx])tabs[idx].classList.add('active');
+  if(btn&&btn.classList)btn.classList.add('active');
   if(tg){
     try{if(id==='chess')tg.BackButton.hide();else tg.BackButton.show();}catch(e){}
     try{if(id==='chat')tg.MainButton.show();else tg.MainButton.hide();}catch(e){}
@@ -724,6 +728,20 @@ function rollDice(){
     }
   },90);
 }
+
+/* ---------- M3 ripple (pure JS, no library) ---------- */
+document.addEventListener('pointerdown',function(e){
+  const t=e.target.closest('.btn,.nav-dest,.opt,.handbtn,.tgbtn');
+  if(!t)return;
+  const rect=t.getBoundingClientRect();
+  const size=Math.max(rect.width,rect.height)*2.2;
+  const s=document.createElement('span'); s.className='ripple';
+  s.style.width=s.style.height=size+'px';
+  s.style.left=(e.clientX-rect.left-size/2)+'px';
+  s.style.top=(e.clientY-rect.top-size/2)+'px';
+  t.appendChild(s);
+  setTimeout(function(){s.remove();},650);
+});
 
 /* ---------- init ---------- */
 saveScore();
