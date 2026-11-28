@@ -1400,6 +1400,15 @@ body {
 
 .tg-cta:active { transform: scale(0.96); }
 
+.tg-cta.off {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(0.5);
+}
+
+.bot-status-pill.off { color: var(--md-error); }
+.bot-status-pill.off .bot-online-dot { background: var(--md-error); animation: none; }
+
 .cta-plane {
   animation: planeFly 2.6s ease-in-out infinite;
 }
@@ -2356,9 +2365,9 @@ body {
           <div class="bot-stage-blob" aria-hidden="true"></div>
           <div class="bot-stage-blob-2" aria-hidden="true"></div>
 
-          <div class="bot-status-pill">
-            <span class="bot-online-dot"></span>
-            <span>آنلاین • پاسخ‌دهی آنی در تلگرام</span>
+          <div class="bot-status-pill" id="aiStatusPill">
+            <span class="bot-online-dot" id="aiStatusDot"></span>
+            <span id="aiStatusText">آنلاین • پاسخ‌دهی آنی در تلگرام</span>
           </div>
 
           <div class="bot-orbit-scene">
@@ -2417,10 +2426,11 @@ body {
           </button>
         </div>
 
-        <a class="tg-cta m3-ripple" href="https://t.me/irnairanabot" target="_blank">
+        <a class="tg-cta m3-ripple" id="aiCta" href="https://t.me/irnairanabot" target="_blank">
           <svg class="cta-plane" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 14.8 21.5l-3.8-8.5-8.5-3.8 19-6.7Z"/></svg>
           شروع گفتگو با @irnairanabot
         </a>
+        <p id="aiOffNote" class="muted center" style="display:none;margin:12px 0 0;font-size:13px;line-height:1.8">🔴 هوش مصنوعی فعلاً توسط صاحب ربات خاموش شده است.<br>بازی‌ها همچنان فعال‌اند.</p>
 
         <div class="chat-box">
           <div class="chat-box-head">
@@ -3047,9 +3057,33 @@ function showTab(id, idx) {
   if (rBtns[idx]) rBtns[idx].classList.add('active');
 
   if (id === 'games') closeSubgames();
+  if (id === 'chat') refreshAiStatus();
   if (tg) { try { id === 'chess' ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
   haptic('select');
   playTone(540, 0.045);
+}
+
+/* ---------- AI on/off status (owner-controlled, read-only here) ---------- */
+let aiStatusKnown = false;
+function refreshAiStatus() {
+  try {
+    fetch('ai_status.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || typeof d.enabled === 'undefined') return;
+        aiStatusKnown = true;
+        const on = !!d.enabled;
+        const pill = document.getElementById('aiStatusPill');
+        const txt = document.getElementById('aiStatusText');
+        const cta = document.getElementById('aiCta');
+        const note = document.getElementById('aiOffNote');
+        if (pill) pill.classList.toggle('off', !on);
+        if (txt) txt.textContent = on ? 'آنلاین • پاسخ‌دهی آنی در تلگرام' : 'خاموش • فعلاً غیرفعال است';
+        if (cta) cta.classList.toggle('off', !on);
+        if (note) note.style.display = on ? 'none' : 'block';
+      })
+      .catch(() => {});
+  } catch (e) {}
 }
 
 /* ---------- Interactive AI Bot Demo Switcher ---------- */
@@ -3546,6 +3580,7 @@ saveScore();
 newChessGame();
 newGuessGame();
 quizStart();
+refreshAiStatus();
 </script>
 </body>
 </html>
