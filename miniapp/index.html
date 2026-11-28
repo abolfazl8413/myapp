@@ -1,749 +1,3547 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>مینی‌اپ بازی ایرنا</title>
+<title>مینی‌اپ بازی ایرنا — Material You 30 Colors</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
-<!-- Pure-CSS Material Design 3: no component library, no JS CDN. -->
-<!-- Every M3 component below is plain HTML + CSS, so it renders -->
-<!-- identically online and offline (including in Iran). -->
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* ============ Material Design 3 tokens (dark baseline, Telegram themeParams override below) ============ */
-:root{
-  --md-sys-color-primary:#d0bcff; --md-sys-color-on-primary:#381e72;
-  --md-sys-color-primary-container:#4f378b; --md-sys-color-on-primary-container:#eaddff;
-  --md-sys-color-secondary-container:#4a4458; --md-sys-color-on-secondary-container:#e8def8;
-  --md-sys-color-tertiary-container:#633b48; --md-sys-color-on-tertiary-container:#ffd8e4;
-  --md-sys-color-surface:#141218; --md-sys-color-surface-dim:#141218;
-  --md-sys-color-surface-container-lowest:#0f0d13; --md-sys-color-surface-container-low:#1d1b20;
-  --md-sys-color-surface-container:#211f26; --md-sys-color-surface-container-high:#2b2930;
-  --md-sys-color-surface-container-highest:#36343b;
-  --md-sys-color-on-surface:#e6e0e9; --md-sys-color-on-surface-variant:#cac4d0;
-  --md-sys-color-outline:#938f99; --md-sys-color-outline-variant:#49454f;
-  --md-sys-color-error:#ffb4ab; --md-sys-color-on-error:#690005;
-  --md-sys-color-error-container:#93000a;
-  --green:#7dd8a6; --gold:#f5b301; --red:#ffb4ab;
-  --light-sq:#ececd0; --dark-sq:#739552;
-  /* legacy aliases used by game code */
-  --bg:var(--md-sys-color-surface); --surface:var(--md-sys-color-surface-container);
-  --surface2:var(--md-sys-color-surface-container-high); --text:var(--md-sys-color-on-surface);
-  --muted:var(--md-sys-color-on-surface-variant); --accent:var(--md-sys-color-primary);
-  --accent2:#7c5cff;
-  --md-sys-typescale-body-large-font:'Vazirmatn',Tahoma,sans-serif;
+/* ==========================================================================
+   BASE DESIGN TOKENS & GLOBAL RESET (MATERIAL DESIGN 3)
+   ========================================================================== */
+:root {
+  --font: 'Vazirmatn', Tahoma, sans-serif;
+  --shape-sm: 14px;
+  --shape-md: 20px;
+  --shape-lg: 28px;
+  --shape-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Semantic Status & Chessboard Tokens */
+  --md-amber: #ffca57;
+  --md-amber-container: rgba(255, 202, 87, 0.18);
+  --md-success: #34d399;
+  --md-success-container: rgba(52, 211, 153, 0.18);
+  --md-error: #fb7185;
+  --md-error-container: rgba(251, 113, 133, 0.18);
+  --sq-light: #eeeed2;
+  --sq-dark: #769656;
+
+  /* Dark Baseline (Overridden Dynamically by 30-Color Material You Engine) */
+  --md-bg: hsl(184, 19%, 7%);
+  --md-surface: hsl(184, 19%, 11.5%);
+  --md-surface-high: hsl(184, 19%, 16%);
+  --md-surface-highest: hsl(184, 19%, 21.5%);
+  --md-glass: hsla(184, 19%, 12%, 0.92);
+  --md-primary: hsl(184, 84%, 72%);
+  --md-on-primary: hsl(184, 78%, 14%);
+  --md-primary-container: hsl(184, 56%, 25%);
+  --md-on-primary-container: hsl(184, 86%, 90%);
+  --md-secondary: hsl(216, 44%, 74%);
+  --md-secondary-container: hsl(216, 44%, 23%);
+  --md-on-secondary-container: hsl(216, 44%, 90%);
+  --md-tertiary: hsl(246, 56%, 76%);
+  --md-tertiary-container: hsl(246, 39%, 25%);
+  --md-on-tertiary-container: hsl(246, 88%, 91%);
+  --md-text: hsl(184, 14%, 95%);
+  --md-muted: hsl(184, 14%, 68%);
+  --elev-1: 0 4px 16px rgba(0, 0, 0, 0.36), 0 1px 4px rgba(0, 0, 0, 0.24);
+  --elev-2: 0 12px 28px rgba(0, 0, 0, 0.46), 0 3px 10px rgba(0, 0, 0, 0.3);
+  --elev-3: 0 18px 46px rgba(0, 0, 0, 0.58), 0 6px 18px rgba(0, 0, 0, 0.38);
+  --ripple-tint: rgba(218, 226, 236, 0.46);
+  --ripple-on-primary: rgba(235, 242, 250, 0.52);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{
-  font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--md-sys-color-on-surface);
-  min-height:100vh;min-height:100dvh;padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px));
-  /* subtle gradient backdrop so the glass panels have something to blur */
-  background:
-    radial-gradient(120% 60% at 85% -5%,rgba(124,92,255,.28),transparent 60%),
-    radial-gradient(100% 50% at 0% 0%,rgba(46,166,255,.20),transparent 55%),
-    radial-gradient(90% 60% at 50% 110%,rgba(245,179,1,.10),transparent 60%),
-    var(--md-sys-color-surface);
-  background-attachment:fixed;
+
+[data-theme="light"] {
+  --md-amber: #d97706;
+  --md-amber-container: rgba(245, 158, 11, 0.16);
+  --md-success: #059669;
+  --md-success-container: rgba(16, 185, 129, 0.16);
+  --md-error: #e11d48;
+  --md-error-container: rgba(225, 29, 72, 0.14);
 }
-/* Inline SVG icons (never depend on a webfont loading) */
-svg.ic{width:24px;height:24px;flex:none;display:inline-block;vertical-align:middle}
-h2{font-size:20px;font-weight:700;margin:6px 0 12px;letter-spacing:0}
-h2 svg.ic{width:22px;height:22px;vertical-align:-5px;margin-inline-end:6px;color:var(--md-sys-color-primary)}
-.hint{color:var(--muted);font-size:13.5px;line-height:1.9}
-.big{font-size:15px;line-height:2}
-.center{text-align:center}
-.muted{color:var(--muted)}
 
-/* ============ Top app bar (M3) ============ */
-header{position:sticky;top:0;z-index:20;padding:14px 16px 10px;
-  background:color-mix(in srgb,var(--md-sys-color-surface) 82%,transparent);
-  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
-  border-bottom:1px solid var(--md-sys-color-outline-variant)}
-header h1{font-size:20px;margin:0;font-weight:900;line-height:1.3}
-header p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
-.scorebar{display:flex;gap:10px;margin-top:12px}
-.pill{flex:1;background:var(--md-sys-color-surface-container);border:1px solid var(--md-sys-color-outline-variant);
-  border-radius:16px;padding:10px 8px;text-align:center;font-size:12.5px;color:var(--muted);
-  box-shadow:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15)}
-.pill b{display:block;font-size:18px;color:var(--gold);margin-top:2px}
-.pill svg.ic{width:18px;height:18px;vertical-align:-4px;color:var(--md-sys-color-primary)}
-
-main{padding:16px 16px 8px;max-width:600px;margin:0 auto;width:100%}
-.tab{display:none}
-.tab.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* ============ M3 cards / buttons — pure CSS, no library ============ */
-.card{background:var(--md-sys-color-surface-container);border:1px solid var(--md-sys-color-outline-variant);
-  border-radius:16px;padding:16px;margin-bottom:14px;
-  box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15)}
-/* M3 buttons: height 40px, fully rounded (20px), label-large */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:40px;min-height:40px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;
-  font-family:inherit;font-size:14px;font-weight:700;line-height:20px;letter-spacing:.1px;
-  transition:transform .12s ease,box-shadow .15s ease,background .15s ease;user-select:none;-webkit-user-select:none}
-.btn:active{transform:scale(.97)}
-.btn svg.ic{width:18px;height:18px}
-.btn-filled{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);
-  box-shadow:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15)}
-.btn-filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15)}
-.btn-tonal{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
-.btn-outlined{background:transparent;color:var(--md-sys-color-primary);
-  border:1px solid var(--md-sys-color-outline);box-shadow:none}
-.btn-text{background:transparent;color:var(--md-sys-color-primary);padding:0 12px;box-shadow:none}
-.btn[disabled]{opacity:.38;pointer-events:none}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-/* M3 ripple (ink span injected by JS on pointerdown) */
-.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.14;
-  transform:scale(0);animation:ripple-in .6s ease-out forwards}
-@keyframes ripple-in{to{transform:scale(1);opacity:0}}
-/* M3 filled text field */
-.textfield{position:relative;width:100%;background:var(--md-sys-color-surface-container-highest);
-  border-radius:4px 4px 0 0;text-align:right}
-.textfield input{width:100%;height:56px;border:0;outline:0;background:transparent;
-  color:var(--md-sys-color-on-surface);font-family:inherit;font-size:18px;text-align:center;padding:20px 16px 6px}
-.textfield label{position:absolute;top:18px;right:16px;color:var(--md-sys-color-on-surface-variant);
-  font-size:16px;pointer-events:none;transition:all .15s ease}
-.textfield input:focus ~ label,.textfield input:not(:placeholder-shown) ~ label{
-  top:7px;font-size:12px;color:var(--md-sys-color-primary)}
-.textfield .tf-indicator{position:absolute;bottom:0;right:0;left:0;height:1px;
-  background:var(--md-sys-color-on-surface-variant);transition:background .15s ease}
-.textfield:focus-within .tf-indicator{height:2px;background:var(--md-sys-color-primary)}
-/* M3 chips */
-.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;
-  background:var(--md-sys-color-surface-container-high);border:1px solid var(--md-sys-color-outline-variant);
-  font-size:13px;font-weight:500;color:var(--md-sys-color-on-surface)}
-.chip b{color:var(--gold)}
-
-/* ============ M3 navigation bar (bottom) — pure CSS, per M3 spec ============ */
-/* Fixed to viewport bottom, surface-container bg, 80px + safe-area, */
- /* 6 destinations (one per tab), active pill indicator 64x32 secondary-container. */
-.m3-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;
-  display:flex;justify-content:space-evenly;align-items:stretch;
-  height:calc(80px + env(safe-area-inset-bottom, 0px));
-  padding:0 2px env(safe-area-inset-bottom, 0px);
-  background:color-mix(in srgb,var(--md-sys-color-surface-container) 94%,transparent);
-  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
-  border-top:1px solid var(--md-sys-color-outline-variant)}
-.nav-dest{position:relative;overflow:hidden;flex:1;min-width:0;max-width:96px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  background:transparent;border:0;cursor:pointer;font-family:inherit;padding:6px 0 4px;
-  color:var(--md-sys-color-on-surface-variant);transition:transform .12s ease}
-.nav-dest:active{transform:scale(.96)}
-.nav-indicator{display:grid;place-items:center;width:64px;height:32px;border-radius:999px;
-  color:var(--md-sys-color-on-surface-variant);transition:background .18s ease,color .18s ease}
-.nav-indicator svg.ic{width:24px;height:24px}
-.nav-dest.active .nav-indicator{background:var(--md-sys-color-secondary-container);
-  color:var(--md-sys-color-on-secondary-container)}
-.nav-dest.active .nav-indicator svg.ic{stroke-width:2.3}
-.nav-label{font-size:10.5px;font-weight:500;line-height:14px;white-space:nowrap;max-width:100%;
-  overflow:hidden;text-overflow:ellipsis}
-.nav-dest.active .nav-label{color:var(--md-sys-color-on-surface);font-weight:700}
-.nav-dest.active .nav-label.tight{font-size:10px}
-
-/* ============ CHESS — glassmorphism panel + strict grid board ============ */
-.glass{
-  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));
-  backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:28px;padding:16px;margin-bottom:14px;
-  box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
 }
-.board-wrap{width:100%;max-width:420px;margin:0 auto;container-type:inline-size}
-.board{
-  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));
-  aspect-ratio:1/1;width:100%;border-radius:16px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.25);
-  box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.2);
-  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+
+html, body {
+  margin: 0;
+  padding: 0;
 }
-.sq{position:relative;display:grid;place-items:center;min-width:0;min-height:0;cursor:pointer;line-height:1}
-.sq.light{background:var(--light-sq)} .sq.dark{background:var(--dark-sq)}
-.sq .piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;
-  font-size:9.5cqw;line-height:1;display:grid;place-items:center;width:100%;height:100%;pointer-events:none}
-.sq.w .piece{color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.7),0 0 1px rgba(0,0,0,.6)}
-.sq.b .piece{color:#111;text-shadow:0 1px 2px rgba(255,255,255,.4)}
-.sq.sel{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
-.sq.lastmove{box-shadow:inset 0 0 0 3px rgba(245,179,1,.9)}
-.sq.check{box-shadow:inset 0 0 0 3px #e5484d;background-image:radial-gradient(circle,rgba(229,72,77,.55),transparent 70%)}
-.sq .dot{position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(20,60,20,.45);pointer-events:none}
-.sq .ring{position:absolute;inset:7%;border-radius:50%;border:4px solid rgba(20,60,20,.5);pointer-events:none}
-.sq .coord{position:absolute;font-size:clamp(8px,2.6cqw,11px);font-weight:700;line-height:1;pointer-events:none;z-index:1}
-.sq.light .coord{color:#5d7a44} .sq.dark .coord{color:#e8eecf}
-.sq .coord.rank{top:3px;left:4px}
-.sq .coord.file{bottom:3px;right:4px}
-.status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 12px;flex-wrap:wrap}
-.turn{font-weight:700;font-size:15px}
-.turn .dotlive{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2fbf71;margin-inline-start:6px}
-.captured{min-height:26px;font-size:20px;line-height:1.4;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",sans-serif}
-.movelist{max-height:120px;overflow:auto;font-size:13.5px;line-height:2;background:rgba(0,0,0,.25);
-  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;direction:ltr;text-align:left}
-.banner{display:none;border-radius:16px;padding:14px;text-align:center;font-weight:900;font-size:17px;margin:12px 0}
-.banner.show{display:block;background:rgba(245,179,1,.16);color:var(--gold);border:1px solid var(--gold)}
-.banner.draw{background:rgba(46,166,255,.14);color:#8ecbff;border-color:#2ea6ff}
 
-/* ============ RPS ============ */
-.hands{display:flex;justify-content:center;gap:12px;margin:14px 0;flex-wrap:wrap}
-.handbtn{position:relative;overflow:hidden;font-size:48px;background:var(--md-sys-color-surface-container-high);border:2px solid var(--md-sys-color-outline-variant);
-  border-radius:24px;width:88px;height:88px;min-width:88px;min-height:88px;cursor:pointer;color:var(--text);
-  display:grid;place-items:center;transition:transform .12s ease,border-color .12s ease,background .12s ease}
-.handbtn:active{transform:scale(.93);border-color:var(--md-sys-color-primary)}
-.handbtn.picked{border-color:var(--gold);background:rgba(245,179,1,.16)}
-.reveal{display:flex;justify-content:space-around;align-items:center;margin:16px 0;min-height:110px}
-.reveal .side{text-align:center}
-.reveal .big-hand{font-size:64px;line-height:1.1}
-.reveal .vs{font-size:26px;font-weight:900;color:var(--gold)}
-.countdown{font-size:64px;text-align:center;min-height:84px;font-weight:900}
-.scoreboard{display:flex;justify-content:center;gap:10px;font-size:16px;font-weight:700;margin:8px 0;flex-wrap:wrap}
-.scoreboard span{background:var(--md-sys-color-surface-container-high);border:1px solid var(--md-sys-color-outline-variant);border-radius:16px;padding:8px 16px}
-.scoreboard b{color:var(--gold)}
+body {
+  font-family: var(--font);
+  background: var(--md-bg);
+  color: var(--md-text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 
-/* ============ Quiz ============ */
-.opt{position:relative;overflow:hidden;display:flex;width:100%;text-align:right;align-items:center;background:var(--md-sys-color-secondary-container);
-  border:1px solid var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-secondary-container);
-  border-radius:16px;padding:14px 16px;font-family:inherit;font-size:15px;font-weight:500;margin:8px 0;
-  cursor:pointer;min-height:52px;transition:transform .1s ease}
-.opt:active{transform:scale(.98)}
-.opt.correct{background:#1d4d2b;border-color:#2fbf71;color:#c8f5d8}
-.opt.wrong{background:#5b1a1e;border-color:#e5484d;color:#ffd7d4}
-.opt:disabled{opacity:.9}
+/* ==========================================================================
+   EXPRESSIVE M3 RIPPLE (SILVER DEFAULT + CUSTOMIZABLE + ZERO SIBLING JITTER)
+   ========================================================================== */
+.m3-ripple {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
 
-/* ============ Dice ============ */
-.dice{font-size:110px;text-align:center;line-height:1.2;min-height:130px}
-.dice.rolling{animation:shake .12s infinite}
-@keyframes shake{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+.m3-ink {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--ripple-tint);
+  transform: scale(0);
+  opacity: 0.9;
+  animation: m3InkGrow 0.62s var(--ease-out) forwards;
+  transition: opacity 0.36s ease;
+}
 
-/* ============ AI chat tab ============ */
-.sample{background:var(--md-sys-color-surface-container-high);border:1px solid var(--md-sys-color-outline-variant);border-radius:20px;padding:12px}
-.msg{max-width:85%;padding:10px 13px;border-radius:18px;margin:8px 0;font-size:14.5px;line-height:1.9}
-.msg.me{margin-right:auto;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);border-bottom-left-radius:4px}
-.msg.bot{margin-left:auto;background:var(--md-sys-color-surface-container-highest);border-bottom-right-radius:4px}
-.sample-label{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px}
-a.tgbtn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:#229ED9;color:#fff;
-  text-decoration:none;border-radius:999px;padding:14px 20px;font-weight:900;font-size:16px;margin-top:12px;min-height:52px;
-  box-shadow:0 2px 8px rgba(34,158,217,.4)}
-a.tgbtn:active{transform:scale(.97)}
+@keyframes m3InkGrow {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
 
-@media (max-width:380px){
-  main{padding:12px 10px 8px}
-  .hands{gap:8px}.handbtn{width:76px;height:76px;min-width:76px;min-height:76px;font-size:42px}
-  .reveal .big-hand{font-size:52px}
+.m3-btn-primary .m3-ink,
+.tg-cta .m3-ink,
+.dock-btn.active .m3-ink,
+.rail-btn.active .m3-ink {
+  background: var(--ripple-on-primary);
+}
+
+.m3-ink.fade { opacity: 0; }
+
+/* ==========================================================================
+   AMBIENT SOLID TONAL BLOBS & KEYFRAME ANIMATIONS
+   ========================================================================== */
+.ambient-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob-shape {
+  position: absolute;
+  opacity: 0.22;
+  transition: background-color 0.45s ease;
+}
+
+.blob-a {
+  width: 280px;
+  height: 280px;
+  top: -80px;
+  left: -80px;
+  background: var(--md-primary-container);
+  border-radius: 56% 44% 48% 52% / 44% 58% 42% 56%;
+  animation: gentleMorph 11s ease-in-out infinite alternate;
+}
+
+.blob-b {
+  width: 240px;
+  height: 240px;
+  top: 38%;
+  right: -95px;
+  background: var(--md-secondary-container);
+  border-radius: 44% 56% 52% 48% / 58% 42% 54% 46%;
+  animation: gentleMorph 13s ease-in-out infinite alternate-reverse;
+}
+
+.blob-c {
+  width: 260px;
+  height: 260px;
+  bottom: -90px;
+  left: 12%;
+  background: var(--md-tertiary-container);
+  border-radius: 52% 48% 42% 58% / 46% 54% 48% 52%;
+  animation: gentleMorph 15s ease-in-out infinite alternate;
+}
+
+@keyframes gentleMorph {
+  0% { border-radius: 56% 44% 48% 52% / 44% 58% 42% 56%; transform: rotate(0deg) scale(1); }
+  50% { border-radius: 42% 58% 55% 45% / 58% 42% 56% 44%; transform: rotate(6deg) scale(1.04); }
+  100% { border-radius: 50% 50% 42% 58% / 48% 52% 46% 54%; transform: rotate(-5deg) scale(0.98); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+@keyframes m3PageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vecSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vecWiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes vecBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+
+@keyframes vecPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes vecSpark {
+  0%, 100% { transform: scale(0.6); opacity: 0.4; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.vec-wiggle { transform-origin: center; animation: vecWiggle 3s ease-in-out infinite; }
+.vec-bob { transform-origin: center; animation: vecBob 2.6s ease-in-out infinite; }
+.vec-pulse { transform-origin: center; animation: vecPulse 2.8s ease-in-out infinite; }
+.vec-spin-slow { transform-origin: 24px 24px; animation: vecSpin 4s linear infinite; }
+.vec-spark { transform-origin: center; animation: vecSpark 2s ease-in-out infinite; }
+.vec-spark-d { transform-origin: center; animation: vecSpark 2s ease-in-out 0.7s infinite; }
+
+/* ==========================================================================
+   RESPONSIVE WORKSPACE LAYOUT (MOBILE + LAPTOP/DESKTOP)
+   ========================================================================== */
+.workspace {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: calc(84px + env(safe-area-inset-top, 0px)) 14px 10px;
+}
+
+.desktop-rail {
+  display: none;
+}
+
+.main-stage {
+  min-width: 0;
+  width: 100%;
+}
+
+/* ==========================================================================
+   HERO SCORECARD, XP BAR, CARDS & COMMON M3 CONTROLS
+   ========================================================================== */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--md-surface);
+  border-radius: var(--shape-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--elev-2);
+  transition: background-color 0.3s ease;
+}
+
+.hero-deco {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  top: -55px;
+  left: -45px;
+  background: var(--md-primary-container);
+  opacity: 0.38;
+  border-radius: 52% 48% 44% 56% / 48% 54% 46% 52%;
+  animation: gentleMorph 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.hero-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+
+.metric-box {
+  flex: 1;
+  min-width: 104px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--md-surface-high);
+  padding: 10px 12px;
+  border-radius: 20px;
+  box-shadow: var(--elev-1);
+}
+
+.metric-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.metric-icon.gold { background: var(--md-amber-container); color: var(--md-amber); }
+.metric-icon.sec { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+
+.metric-val span { display: block; font-size: 11px; color: var(--md-muted); font-weight: 600; }
+.metric-val b { display: block; font-size: 17px; font-weight: 900; line-height: 1.25; }
+
+.trophy-svg {
+  width: 68px;
+  height: 68px;
+  flex: none;
+  animation: floatY 3.4s ease-in-out infinite;
+}
+
+.star-twinkle { transform-origin: center; animation: vecSpark 2.2s ease-in-out infinite; }
+
+.xp-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+}
+
+.xp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.xp-track {
+  height: 8px;
+  background: var(--md-surface-high);
+  border-radius: var(--shape-pill);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  width: 8%;
+  background: var(--md-primary);
+  border-radius: var(--shape-pill);
+  transition: width 0.45s var(--spring);
+}
+
+.hero-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.active-color-pill {
+  border: none;
+  background: var(--md-surface-high);
+  color: var(--md-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--shape-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--elev-1);
+  transition: transform 0.2s var(--spring);
+}
+
+.active-color-pill:active { transform: scale(0.95); }
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--md-primary);
+  flex: none;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mini-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--md-surface-high);
+  color: var(--md-muted);
+  opacity: 0.42;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--elev-1);
+  transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.25s var(--spring);
+}
+
+.mini-badge.unlocked {
+  opacity: 1;
+  background: var(--md-amber-container);
+  color: var(--md-amber);
+  transform: scale(1.06);
+}
+
+.tab { display: none; }
+.tab.active { display: block; animation: m3PageIn 0.28s var(--ease-out); }
+
+.sec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 4px 14px;
+}
+
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.title-orb {
+  width: 38px;
+  height: 38px;
+  border-radius: 15px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--elev-1);
+}
+
+.m3-card {
+  background: var(--md-surface);
+  border-radius: var(--shape-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--elev-2);
+  transition: background-color 0.3s ease;
+}
+
+.center { text-align: center; }
+.muted { color: var(--md-muted); }
+
+.m3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--shape-pill);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s var(--spring), background-color 0.25s ease;
+}
+
+.m3-btn:active { transform: scale(0.95); }
+.m3-btn-primary { background: var(--md-primary); color: var(--md-on-primary); box-shadow: var(--elev-2); }
+.m3-btn-tonal { background: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: var(--elev-1); }
+.m3-btn-sec { background: var(--md-secondary-container); color: var(--md-on-secondary-container); box-shadow: var(--elev-1); }
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.chip-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.m3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-high);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--elev-1);
+}
+
+.m3-chip b { color: var(--md-primary); }
+
+/* ==========================================================================
+   CHESS BOARD & CONTROLS
+   ========================================================================== */
+.chess-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.turn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--md-surface-high);
+  padding: 9px 15px;
+  border-radius: var(--shape-pill);
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: var(--elev-1);
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--md-success);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.chess-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.board-frame {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--elev-3);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+
+.sq .piece {
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+  font-size: 9.5cqw;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.sq.w .piece { color: #ffffff; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.58); }
+.sq.b .piece { color: #161616; text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35); }
+.sq.sel { box-shadow: inset 0 0 0 3.5px var(--md-amber); z-index: 1; }
+.sq.lastmove { box-shadow: inset 0 0 0 3px rgba(255, 202, 87, 0.78); }
+.sq.check { background-color: rgba(239, 68, 68, 0.68) !important; }
+.sq .dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(15, 45, 15, 0.38); pointer-events: none; }
+.sq .ring { position: absolute; inset: 8%; border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(15, 45, 15, 0.45); pointer-events: none; }
+.sq .coord { position: absolute; font-size: clamp(8px, 2.5cqw, 11px); font-weight: 800; pointer-events: none; }
+.sq.light .coord { color: #54755d; }
+.sq.dark .coord { color: #f0eee0; }
+.sq .coord.rank { top: 3px; left: 4px; }
+.sq .coord.file { bottom: 3px; right: 4px; }
+
+.chess-side { display: flex; flex-direction: column; gap: 12px; }
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cap-box {
+  background: var(--md-surface-high);
+  border-radius: 18px;
+  padding: 10px 12px;
+  box-shadow: var(--elev-1);
+}
+
+.captured { min-height: 24px; font-size: 18px; margin-top: 4px; }
+
+.movelist {
+  max-height: 110px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 2;
+  background: var(--md-surface-high);
+  border-radius: 16px;
+  padding: 10px 12px;
+  direction: ltr;
+  text-align: left;
+  margin-top: 6px;
+}
+
+.banner {
+  display: none;
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 14.5px;
+  box-shadow: var(--elev-1);
+}
+
+.banner.show { display: block; background: var(--md-amber-container); color: var(--md-amber); }
+.banner.draw { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+
+/* ==========================================================================
+   ARCADE HUB, RPS, GUESS RADAR & 3D DICE
+   ========================================================================== */
+.arcade-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.arcade-card {
+  width: 100%;
+  border: none;
+  background: var(--md-surface);
+  color: var(--md-text);
+  border-radius: 26px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--elev-2);
+  transition: transform 0.22s var(--spring), background-color 0.25s ease;
+}
+
+.arcade-card:active { transform: scale(0.97); }
+
+.arcade-art {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: var(--elev-1);
+}
+
+.arcade-art.pri { background: var(--md-primary-container); }
+.arcade-art.sec { background: var(--md-secondary-container); }
+.arcade-art.ter { background: var(--md-tertiary-container); }
+
+.arcade-meta { flex: 1; min-width: 0; }
+.arcade-meta h3 { margin: 0; font-size: 16px; font-weight: 900; }
+.arcade-meta p { margin: 4px 0 0; font-size: 12.5px; color: var(--md-muted); line-height: 1.6; }
+
+.arcade-go {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+  background: var(--md-surface-high);
+  color: var(--md-muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.subgame { display: none; }
+.subgame.active { display: block; animation: m3PageIn 0.28s var(--ease-out); }
+
+.rps-stage {
+  background: var(--md-surface-high);
+  border-radius: 24px;
+  padding: 18px 12px;
+  box-shadow: var(--elev-1);
+}
+
+.rps-count {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--md-primary);
+  min-height: 36px;
+}
+
+.rps-duel {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.hand-orb {
+  width: 82px;
+  height: 82px;
+  border-radius: 26px;
+  background: var(--md-surface);
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+  margin-bottom: 6px;
+  box-shadow: var(--elev-2);
+  transition: transform 0.28s var(--spring);
+}
+
+.hand-orb.bounce { transform: scale(1.1); }
+
+.vs-blob {
+  font-size: 15px;
+  font-weight: 900;
+  padding: 7px 14px;
+  border-radius: var(--shape-pill);
+  background: var(--md-amber-container);
+  color: var(--md-amber);
+}
+
+.rps-picker {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 10px;
+}
+
+.pick-btn {
+  width: 78px;
+  height: 78px;
+  border: none;
+  border-radius: 24px;
+  background: var(--md-surface-high);
+  font-size: 38px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--elev-2);
+  transition: transform 0.2s var(--spring), background-color 0.25s ease;
+}
+
+.pick-btn:active { transform: scale(0.92); }
+.pick-btn.picked { background: var(--md-primary-container); box-shadow: 0 0 0 3px var(--md-primary), var(--elev-2); }
+
+.radar-svg {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.radar-sweep {
+  transform-origin: 36px 36px;
+  animation: vecSpin 3.2s linear infinite;
+}
+
+.radar-track {
+  height: 10px;
+  background: var(--md-surface-high);
+  border-radius: var(--shape-pill);
+  overflow: hidden;
+  margin: 14px 0 18px;
+}
+
+.radar-fill {
+  height: 100%;
+  width: 10%;
+  background: var(--md-primary);
+  border-radius: var(--shape-pill);
+  transition: width 0.4s var(--spring);
+}
+
+.m3-input-box {
+  background: var(--md-surface-high);
+  border-radius: 20px;
+  padding: 6px 16px;
+  box-shadow: var(--elev-1);
+}
+
+.m3-input-box input {
+  width: 100%;
+  height: 50px;
+  border: none;
+  background: transparent;
+  color: var(--md-text);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.m3-input-box input::placeholder { color: var(--md-muted); font-size: 15px; font-weight: 600; }
+
+/* True 3D CSS Cube Dice */
+.dice-scene {
+  width: 112px;
+  height: 112px;
+  margin: 22px auto 26px;
+  perspective: 460px;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: var(--md-surface-high);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.22), var(--elev-1);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  padding: 16px;
+}
+
+/* ==========================================================================
+   FIXED BORDERLESS TOP APP BAR (NO OUTER BOX, FLOATING ITEMS ONLY, ZERO OVERFLOW)
+   ========================================================================== */
+.top-bar-wrap {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 75;
+  padding: 0 12px;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.top-right-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  pointer-events: auto;
+}
+
+.apple-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: none;
+  border-radius: 16px;
+  background: var(--md-glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  color: var(--md-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: var(--elev-2);
+  transition: transform 0.2s var(--spring), background-color 0.25s ease, color 0.25s ease;
+}
+
+.apple-btn svg,
+.dock-btn svg {
+  display: block;
+  pointer-events: none;
+}
+
+.apple-btn:active { transform: scale(0.92); }
+
+.apple-btn.accent {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.brand-center {
+  pointer-events: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 240px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--md-glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  padding: 5px 14px;
+  border-radius: var(--shape-pill);
+  box-shadow: var(--elev-2);
+  margin: 0 auto;
+}
+
+.brand-blob {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 44% 56% 48% 52% / 52% 44% 56% 48%;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: grid;
+  place-items: center;
+  animation: gentleMorph 6s ease-in-out infinite alternate;
+}
+
+.brand-text {
+  min-width: 0;
+  text-align: right;
+}
+
+.brand-text h1 {
+  font-size: 13.5px;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-text span {
+  font-size: 10px;
+  color: var(--md-muted);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   FLOATING ROUNDED RIGHT SIDE MENU (DRAWER WITH MARGINS ON ALL 4 SIDES)
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 82;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.floating-drawer {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: 14px;
+  width: min(268px, calc(100vw - 44px));
+  z-index: 88;
+  background: var(--md-surface);
+  border-radius: 30px;
+  padding: 16px 14px;
+  box-shadow: var(--elev-3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: translateX(calc(100% + 28px));
+  transition: transform 0.38s var(--ease-out);
+  overflow: hidden;
+}
+
+.floating-drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+  flex: none;
+}
+
+.drawer-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow: var(--elev-1);
+  flex: none;
+}
+
+.drawer-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+  background: var(--md-surface);
+  color: var(--md-primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+  animation: gentleMorph 7s ease-in-out infinite alternate;
+}
+
+.drawer-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0;
+  scrollbar-width: none;
+}
+.drawer-scroll::-webkit-scrollbar { display: none; }
+
+.drawer-sec-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--md-muted);
+  margin: 10px 8px 4px;
+  letter-spacing: 0.2px;
+}
+
+.drawer-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--md-text);
+  border-radius: 18px;
+  padding: 9px 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: right;
+  box-shadow: none;
+  transition: transform 0.2s var(--spring), background-color 0.22s ease;
+  flex-shrink: 0;
+}
+
+.drawer-item:hover { background: var(--md-surface-high); }
+.drawer-item:active { transform: scale(0.97); }
+
+.drawer-item-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: transparent;
+}
+
+.drawer-item-ic.pri { color: var(--md-primary); }
+.drawer-item-ic.sec { color: var(--md-secondary); }
+.drawer-item-ic.ter { color: var(--md-tertiary); }
+.drawer-item-ic.amb { color: var(--md-amber); }
+.drawer-item-ic.err { color: var(--md-error); }
+
+.drawer-item-text { flex: 1; min-width: 0; }
+.drawer-item-text b { display: block; font-size: 13px; font-weight: 800; }
+.drawer-item-text span { display: block; font-size: 10.5px; color: var(--md-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.drawer-chev {
+  color: var(--md-muted);
+  opacity: 0.55;
+  flex: none;
+}
+
+/* M3 Pill Switch */
+.m3-switch {
+  width: 48px;
+  height: 28px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-highest);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.25s ease;
+  flex: none;
+}
+
+.m3-switch.on { background: var(--md-primary); }
+
+.m3-switch-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--md-muted);
+  transition: transform 0.28s var(--spring), background-color 0.25s ease;
+}
+
+.m3-switch.on .m3-switch-thumb {
+  transform: translateX(-20px);
+  background: var(--md-on-primary);
+}
+
+.reset-confirm-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--md-error-container);
+  color: var(--md-error);
+  padding: 10px 12px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.reset-confirm-bar.show { display: flex; }
+
+/* Ripple Effect Color Picker (Drawer + Theme Sheet) */
+.ripple-picker-block {
+  padding: 6px 8px 10px;
+}
+
+.ripple-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.ripple-dots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ripple-dot-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--elev-1);
+  transition: transform 0.22s var(--spring), box-shadow 0.2s ease;
+}
+
+.ripple-dot-btn:active { transform: scale(0.88); }
+
+.ripple-dot-btn.active {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 2.5px var(--md-surface), 0 0 0 4.5px var(--md-primary);
+}
+
+.sheet-ripple-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--md-surface-high);
+  border-radius: 20px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  flex: none;
+}
+
+/* ==========================================================================
+   AI CHAT — GRAPHIC ANIMATED STAGE
+   ========================================================================== */
+.bot-stage {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: var(--md-surface-high);
+  border-radius: 28px;
+  padding: 24px 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--elev-1);
+}
+
+.bot-stage-blob {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  top: -70px;
+  left: -55px;
+  background: var(--md-primary-container);
+  opacity: 0.45;
+  border-radius: 56% 44% 48% 52% / 44% 58% 42% 56%;
+  animation: gentleMorph 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.bot-stage-blob-2 {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  bottom: -55px;
+  right: -35px;
+  background: var(--md-tertiary-container);
+  opacity: 0.42;
+  border-radius: 42% 58% 55% 45% / 58% 42% 56% 44%;
+  animation: gentleMorph 11s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+.bot-status-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--md-surface);
+  color: var(--md-success);
+  padding: 6px 14px;
+  border-radius: var(--shape-pill);
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  box-shadow: var(--elev-1);
+}
+
+.bot-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--md-success);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.bot-orbit-scene {
+  position: relative;
+  z-index: 1;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+}
+
+.bot-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: vecSpin 16s linear infinite;
+  pointer-events: none;
+}
+
+.bot-orbit-sat {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--md-surface);
+  color: var(--md-primary);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--elev-1);
+}
+
+.bot-orbit-sat.sat-1 { top: -2px; left: 50%; transform: translateX(-50%); }
+.bot-orbit-sat.sat-2 { bottom: 6px; right: 2px; color: var(--md-amber); }
+.bot-orbit-sat.sat-3 { bottom: 6px; left: 2px; color: var(--md-tertiary); }
+
+.bot-svg-wrap {
+  width: 104px;
+  height: 104px;
+  border-radius: 44% 56% 52% 48% / 50% 44% 56% 50%;
+  background: var(--md-primary-container);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--elev-2);
+  animation: gentleMorph 6.5s ease-in-out infinite alternate, floatY 3.2s ease-in-out infinite;
+}
+
+.bot-eye {
+  transform-origin: center;
+  animation: blinkEye 3.4s ease-in-out infinite;
+}
+
+@keyframes blinkEye {
+  0%, 44%, 52%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.12); }
+}
+
+.bot-antenna {
+  transform-origin: 40px 22px;
+  animation: vecWiggle 2.8s ease-in-out infinite;
+}
+
+.wave-bar {
+  transform-origin: center 68px;
+  animation: wavePulse 1.2s ease-in-out infinite;
+}
+.wave-bar:nth-of-type(2) { animation-delay: 0.18s; }
+.wave-bar:nth-of-type(3) { animation-delay: 0.36s; }
+.wave-bar:nth-of-type(4) { animation-delay: 0.54s; }
+
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1.3); }
+}
+
+.bot-caps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cap-chip-card {
+  border: none;
+  background: var(--md-surface-high);
+  color: var(--md-text);
+  border-radius: 20px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--elev-1);
+  transition: transform 0.22s var(--spring), background-color 0.25s ease, color 0.25s ease;
+}
+
+.cap-chip-card:active { transform: scale(0.94); }
+.cap-chip-card.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  box-shadow: var(--elev-2);
+}
+
+.cap-chip-card span {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.tg-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  height: 54px;
+  border-radius: var(--shape-pill);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: var(--elev-2);
+  transition: transform 0.2s var(--spring);
+}
+
+.tg-cta:active { transform: scale(0.96); }
+
+.cta-plane {
+  animation: planeFly 2.6s ease-in-out infinite;
+}
+
+@keyframes planeFly {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-3px, -3px); }
+}
+
+.chat-box {
+  background: var(--md-surface-high);
+  border-radius: 24px;
+  padding: 14px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--md-muted);
+  padding: 0 4px 4px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 11px 15px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  box-shadow: var(--elev-1);
+  animation: m3PageIn 0.28s var(--ease-out);
+}
+
+.bubble.me {
+  align-self: flex-start;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-bottom-right-radius: 6px;
+}
+
+.bubble.bot {
+  align-self: flex-end;
+  background: var(--md-surface);
+  color: var(--md-text);
+  border-bottom-left-radius: 6px;
+}
+
+.typing-bubble {
+  align-self: flex-end;
+  background: var(--md-surface);
+  padding: 10px 14px;
+  border-radius: 18px;
+  border-bottom-left-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: var(--elev-1);
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--md-primary);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ==========================================================================
+   FLOATING EXPRESSIVE M3 BOTTOM BAR (CLEAN, ISOLATED RIPPLES, NO CLASH)
+   ========================================================================== */
+.nav-dock-wrap {
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 0 16px;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.m3-dock {
+  pointer-events: auto;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 7px 10px;
+  border-radius: 32px;
+  background: var(--md-glass);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: var(--elev-3);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.dock-btn {
+  border: none;
+  background: transparent;
+  color: var(--md-muted);
+  border-radius: 24px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.25s ease, transform 0.2s var(--spring);
+}
+
+.dock-btn:active { transform: scale(0.92); }
+.dock-btn.active { color: var(--md-primary); }
+
+.dock-pill-ic {
+  width: 54px;
+  height: 32px;
+  border-radius: var(--shape-pill);
+  display: grid;
+  place-items: center;
+  background: transparent;
+  transition: background-color 0.28s var(--spring), color 0.25s ease, transform 0.28s var(--spring);
+}
+
+.dock-pill-ic svg { width: 22px; height: 22px; }
+
+.dock-btn.active .dock-pill-ic {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--elev-1);
+}
+
+.dock-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pip {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--md-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.f1 { transform: rotateY(0deg) translateZ(56px); }
+.f2 { transform: rotateY(90deg) translateZ(56px); }
+.f3 { transform: rotateX(90deg) translateZ(56px); }
+.f4 { transform: rotateX(-90deg) translateZ(56px); }
+.f5 { transform: rotateY(-90deg) translateZ(56px); }
+.f6 { transform: rotateY(180deg) translateZ(56px); }
+
+/* ==========================================================================
+   QUIZ
+   ========================================================================== */
+.quiz-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--md-surface-high);
+  border-radius: 22px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--elev-1);
+}
+
+.quiz-hero-art {
+  width: 50px;
+  height: 50px;
+  border-radius: 18px;
+  background: var(--md-primary-container);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.quiz-track {
+  height: 9px;
+  background: var(--md-surface-high);
+  border-radius: var(--shape-pill);
+  overflow: hidden;
+  margin: 14px 0 18px;
+}
+
+.quiz-fill {
+  height: 100%;
+  width: 12.5%;
+  background: var(--md-primary);
+  border-radius: var(--shape-pill);
+  transition: width 0.4s var(--spring);
+}
+
+.opt-btn {
+  width: 100%;
+  border: none;
+  border-radius: 20px;
+  background: var(--md-surface-high);
+  color: var(--md-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+  padding: 16px 18px;
+  margin: 10px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--elev-1);
+  transition: transform 0.16s var(--spring), background-color 0.25s ease, color 0.25s ease;
+}
+
+.opt-btn:active { transform: scale(0.98); }
+.opt-btn.correct { background: var(--md-success-container); color: var(--md-success); }
+.opt-btn.wrong { background: var(--md-error-container); color: var(--md-error); }
+
+/* ==========================================================================
+   30-COLOR MATERIAL YOU THEME STUDIO BOTTOM SHEET (ZERO CLIPPING!)
+   ========================================================================== */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.theme-sheet {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  max-width: 580px;
+  margin: 0 auto;
+  height: min(78vh, 660px);
+  background: var(--md-surface);
+  border-radius: 34px;
+  padding: 14px 18px 18px;
+  box-shadow: var(--elev-3);
+  transform: translateY(115%);
+  transition: transform 0.4s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+}
+
+.theme-sheet.open { transform: translateY(0); }
+
+.sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-highest);
+  margin: 0 auto 14px;
+  flex: none;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex: none;
+}
+
+.sheet-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheet-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: var(--md-primary-container);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.sheet-head h3 { margin: 0; font-size: 16.5px; font-weight: 900; line-height: 1.3; }
+.sheet-sub { font-size: 11.5px; color: var(--md-muted); font-weight: 600; display: block; margin-top: 2px; }
+
+.mode-switch {
+  display: flex;
+  background: var(--md-surface-high);
+  border-radius: var(--shape-pill);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 14px;
+  flex: none;
+}
+
+.mode-opt {
+  flex: 1;
+  border: none;
+  height: 42px;
+  border-radius: var(--shape-pill);
+  background: transparent;
+  color: var(--md-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mode-opt.active {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--elev-1);
+}
+
+.swatch-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 6px 4px 18px;
+  scrollbar-width: none;
+}
+.swatch-grid::-webkit-scrollbar { display: none; }
+
+.swatch-item {
+  border: none;
+  background: var(--md-surface-high);
+  border-radius: 22px;
+  padding: 12px 6px 10px;
+  min-height: 102px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--md-text);
+  box-shadow: var(--elev-1);
+  transition: transform 0.22s var(--spring), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.swatch-item:active { transform: scale(0.93); }
+
+.swatch-item.selected {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  box-shadow: var(--elev-2);
+}
+
+.swatch-pie-wrap {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.26);
+  transition: transform 0.25s var(--spring);
+}
+
+.swatch-item.selected .swatch-pie-wrap { transform: scale(1.06); }
+
+.swatch-pie {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: block;
+}
+
+.swatch-check {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--md-surface);
+  color: var(--md-primary);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.3s var(--spring), opacity 0.2s ease;
+}
+
+.swatch-item.selected .swatch-check {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.swatch-name {
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 0 2px;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 99;
+  animation: confettiFall 1.1s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(520deg) scale(0.3); opacity: 0; }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS: SMALL MOBILE, TABLET & LAPTOP/DESKTOP
+   ========================================================================== */
+@media (max-width: 380px) {
+  .swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  body { padding-bottom: 32px; }
+
+  .top-bar { max-width: 560px; }
+
+  .workspace {
+    max-width: 1140px;
+    padding: calc(86px + env(safe-area-inset-top, 0px)) 24px 22px;
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .desktop-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: calc(86px + env(safe-area-inset-top, 0px));
+    background: var(--md-surface);
+    border-radius: 30px;
+    padding: 18px 14px;
+    box-shadow: var(--elev-2);
+  }
+
+  .rail-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 12px;
+  }
+
+  .rail-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--md-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--spring);
+  }
+
+  .rail-btn:hover { background: var(--md-surface-high); color: var(--md-text); }
+  .rail-btn.active {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    box-shadow: var(--elev-1);
+  }
+
+  .nav-dock-wrap { display: none; }
+
+  .chess-layout {
+    grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .movelist { max-height: 240px; }
+
+  .arcade-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .arcade-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 18px;
+  }
+
+  .arcade-go { margin-top: auto; }
+
+  .theme-sheet { max-width: 720px; }
+  .swatch-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 </style>
 </head>
 <body>
-<header>
-  <h1>🎮 مینی‌اپ بازی ایرنا</h1>
-  <p>بازی‌های ایرنا — داخل تلگرام، بدون نیاز به نصب</p>
-  <div class="scorebar">
-    <div class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17.5V21"/><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.4 2c.3 1.9 1.8 3.3 3.9 3.4M17 6h2.5a1.5 1.5 0 0 1 1.4 2c-.3 1.9-1.8 3.3-3.9 3.4"/></svg> امتیاز کل شما<b id="totalScore">۰</b></div>
-    <div class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.4" r="1" fill="currentColor" stroke="none"/></svg> بازی‌های برده‌شده<b id="totalWins">۰</b></div>
-    <div class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10" rx="2.5"/><path d="M12 8.5V4.5M8.5 4.5h7"/><circle cx="9.3" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/></svg> ربات<b>@irnairanabot</b></div>
-  </div>
-</header>
 
-<main>
-<!-- ============ CHESS ============ -->
-<section class="tab active" id="tab-chess">
-  <h2><span style="font-size:22px">♟</span> شطرنج — شما (سفید) در برابر ربات (سیاه)</h2>
-  <div class="glass">
-    <div class="status">
-      <span class="turn" id="chessTurn">نوبت: شما (سفید) <span class="dotlive"></span></span>
-      <button class="btn btn-tonal" onclick="newChessGame()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/></svg>بازی جدید</button>
-    </div>
-    <div class="board-wrap"><div class="board" id="board" role="grid" aria-label="صفحه شطرنج"></div></div>
-    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px">
-      <div><div class="muted" style="font-size:12px">مهره‌های گرفته‌شده توسط شما</div><div class="captured" id="capByWhite"></div></div>
-      <div style="text-align:left"><div class="muted" style="font-size:12px">مهره‌های گرفته‌شده توسط ربات</div><div class="captured" id="capByBlack"></div></div>
-    </div>
-    <div class="banner" id="chessBanner"></div>
-    <p class="hint">روی یک مهره سفید بزنید تا خانه‌های مجاز روشن شوند، بعد روی خانه مقصد بزنید. پیاده به آخر صفحه برسد، خودکار وزیر می‌شود. قلعه (کاستلینگ)، آن‌پاسان و کیش‌ومات کامل پیاده شده‌اند.</p>
-    <div class="muted" style="font-size:12px;margin-bottom:4px">تاریخچه حرکت‌ها</div>
-    <div class="movelist" id="moveList">—</div>
-  </div>
-</section>
+<!-- Solid Tonal Morphing Organic Shapes -->
+<div class="ambient-shapes" aria-hidden="true">
+  <div class="blob-shape blob-a"></div>
+  <div class="blob-shape blob-b"></div>
+  <div class="blob-shape blob-c"></div>
+</div>
 
-<!-- ============ RPS ============ -->
-<section class="tab" id="tab-rps">
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.4" r="1" fill="currentColor" stroke="none"/></svg>سنگ، کاغذ، قیچی</h2>
-  <div class="card center">
-    <p class="big">بهترین از ۳ دور — هر کس زودتر به ۲ برسد برنده است.<br>دستت را انتخاب کن؛ انتخاب ربات مخفی می‌ماند تا شمارش تمام شود!</p>
-    <div class="scoreboard"><span class="chip">تو: <b id="rpsYou">۰</b></span><span class="chip">دور <b id="rpsRound">۱</b></span><span class="chip">ربات: <b id="rpsBot">۰</b></span></div>
-    <div class="countdown" id="rpsCount">؟</div>
-    <div class="reveal">
-      <div class="side"><div class="big-hand" id="rpsYouHand">❓</div><div>تو</div></div>
-      <div class="vs">VS</div>
-      <div class="side"><div class="big-hand" id="rpsBotHand">❓</div><div>ربات</div></div>
+<!-- Fixed Top App Bar: 2 Apple-Style Buttons Right, Brand Center, 1 Button Left -->
+<div class="top-bar-wrap">
+  <header class="top-bar">
+    <div class="top-right-group">
+      <!-- 1. Floating Right Menu Trigger -->
+      <button class="apple-btn m3-ripple" onclick="openDrawer()" aria-label="باز کردن منو">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="4.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="4.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="14.5" width="7" height="7" rx="2.2"/><circle cx="17" cy="18" r="3.5" fill="var(--md-primary)" stroke="none"/></svg>
+      </button>
+      <!-- 2. 30-Color Material You Studio Trigger -->
+      <button class="apple-btn accent m3-ripple" onclick="openThemeSheet()" aria-label="انتخاب از ۳۰ رنگ متریال ۳">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.5 0-.4-.2-.7-.4-1-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-9-10-9Z"/></svg>
+      </button>
     </div>
-    <div class="hands">
-      <button class="handbtn" onclick="rpsPick('rock',this)" aria-label="سنگ">✊</button>
-      <button class="handbtn" onclick="rpsPick('paper',this)" aria-label="کاغذ">✋</button>
-      <button class="handbtn" onclick="rpsPick('scissors',this)" aria-label="قیچی">✌️</button>
+
+    <!-- Center Brand Pill -->
+    <div class="brand-center">
+      <div class="brand-blob">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>مینی‌اپ بازی ایرنا</h1>
+        <span>@irnairanabot</span>
+      </div>
     </div>
-    <p class="hint">✊ سنگ &nbsp; ✋ کاغذ &nbsp; ✌️ قیچی</p>
-    <p id="rpsResult" class="big" style="font-weight:700"></p>
-    <div class="btn-row"><button class="btn btn-tonal" onclick="rpsReset()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg>دوباره</button></div>
-  </div>
-</section>
 
-<!-- ============ GUESS ============ -->
-<section class="tab" id="tab-guess">
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>حدس عدد (۱ تا ۱۰۰)</h2>
-  <div class="card center">
-    <p class="big">من یک عدد بین ۱ تا ۱۰۰ در ذهنم دارم. حدس بزن!</p>
-    <div class="textfield"><input id="guessInput" type="number" inputmode="numeric" min="1" max="100" placeholder=" " autocomplete="off"><label for="guessInput">عدد را بنویس...</label><span class="tf-indicator"></span></div>
-    <div style="height:14px"></div>
-    <div class="btn-row">
-      <button class="btn btn-filled" onclick="doGuess()">حدس بزن</button>
-      <button class="btn btn-tonal" onclick="newGuessGame()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/></svg>بازی جدید</button>
+    <!-- Left Button: Light/Dark Mode Toggle -->
+    <button class="apple-btn m3-ripple" onclick="toggleTheme()" aria-label="تغییر حالت شب و روز">
+      <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </header>
+</div>
+
+<div class="workspace">
+  <!-- Desktop/Laptop Persistent Floating Navigation Rail -->
+  <aside class="desktop-rail" aria-label="منوی دسکتاپ">
+    <div class="rail-brand">
+      <div class="brand-blob">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>بازی ایرنا</h1>
+        <span>نسخه دسکتاپ</span>
+      </div>
     </div>
-    <p id="guessHint" class="big" style="font-weight:700;margin-top:14px"></p>
-    <p class="muted">تعداد تلاش‌ها: <b id="guessCount">۰</b></p>
-  </div>
-</section>
 
-<!-- ============ QUIZ ============ -->
-<section class="tab" id="tab-quiz">
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none"/></svg>کوئیز اطلاعات عمومی</h2>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between"><b id="quizProgress">سوال ۱ از ۸</b><b>امتیاز: <span id="quizScore">۰</span></b></div>
-    <p class="big" id="quizQ" style="font-weight:700"></p>
-    <div id="quizOpts"></div>
-    <p id="quizFeedback" class="big"></p>
-    <div class="center">
-      <button class="btn btn-tonal" id="quizNext" style="display:none" onclick="quizNext()">سوال بعد ←</button>
-      <button class="btn btn-filled" id="quizRestart" style="display:none" onclick="quizStart()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg>شروع دوباره</button>
+    <button class="rail-btn m3-ripple active" onclick="showTab('chess', 0)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8Zm-1 5.4h2l.9 2.5c.6.35 1.9 1.1 2.4 2.1.3.7.1 1.4-.4 2H8.1c-.5-.6-.7-1.3-.4-2 .5-1 1.8-1.75 2.4-2.1l.9-2.5Zm-3.8 9.6h9.6l.8 2.3a1.4 1.4 0 0 1-1.3 1.9H7.7a1.4 1.4 0 0 1-1.3-1.9l.8-2.3Z"/></svg>
+      <span>شطرنج هوشمند</span>
+    </button>
+    <button class="rail-btn m3-ripple" onclick="showTab('games', 1)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/></svg>
+      <span>آرکید و بازی‌ها</span>
+    </button>
+    <button class="rail-btn m3-ripple" onclick="showTab('quiz', 2)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <span>چالش کوئیز</span>
+    </button>
+    <button class="rail-btn m3-ripple" onclick="showTab('chat', 3)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4M8.5 4h7"/><circle cx="9.2" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <span>دستیار هوش مصنوعی</span>
+    </button>
+
+    <div style="height:8px"></div>
+    <button class="m3-btn m3-btn-tonal m3-ripple" style="width:100%" onclick="openThemeSheet()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.5 0-.4-.2-.7-.4-1-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-9-10-9Z"/></svg>
+      <span>۳۰ رنگ متریال</span>
+    </button>
+  </aside>
+
+  <div class="main-stage">
+    <!-- Hero Scorecard with XP Level Bar & Badges -->
+    <section class="hero-card">
+      <div class="hero-deco" aria-hidden="true"></div>
+      <div class="hero-row">
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <div class="metric-icon gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 15.2 6.7 18l1-5.8-4.2-4.1 5.9-.8L12 2z"/></svg>
+            </div>
+            <div class="metric-val"><span>امتیاز کل</span><b id="totalScore">۰</b></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-icon sec">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <div class="metric-val"><span>بردها</span><b id="totalWins">۰</b></div>
+          </div>
+        </div>
+
+        <!-- Animated Duotone Trophy Illustration -->
+        <svg class="trophy-svg" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <circle cx="36" cy="36" r="30" fill="var(--md-primary-container)" opacity="0.55"/>
+          <path d="M22 18h28v13a14 14 0 0 1-28 0V18z" fill="#FFCA57"/>
+          <path d="M22 21h-5.5a4.5 4.5 0 0 0-4.2 5.9c1 3.4 4 6 9.7 6.5M50 21h5.5a4.5 4.5 0 0 1 4.2 5.9c-1 3.4-4 6-9.7 6.5" stroke="#E09F1F" stroke-width="4" stroke-linecap="round"/>
+          <rect x="32.5" y="42" width="7" height="10" rx="2.5" fill="#E09F1F"/>
+          <rect x="23" y="51" width="26" height="7" rx="3.5" fill="var(--md-primary)"/>
+          <path class="star-twinkle" d="M36 22l2.1 4.2 4.6.7-3.3 3.2.8 4.6-4.2-2.2-4.2 2.2.8-4.6-3.3-3.2 4.6-.7L36 22z" fill="#FFF8DC"/>
+          <circle class="star-twinkle" cx="15" cy="14" r="2.5" fill="var(--md-primary)"/>
+          <circle class="star-twinkle" cx="58" cy="15" r="2" fill="#FFCA57"/>
+        </svg>
+      </div>
+
+      <!-- Player Level & XP Progress -->
+      <div class="xp-wrap">
+        <div class="xp-head">
+          <span>سطح <b id="playerLevel" style="color:var(--md-primary)">۱</b> • <span id="playerRank">تازه‌کار</span></span>
+          <span class="muted" id="xpLabel">۰ / ۲۰ امتیاز</span>
+        </div>
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+
+      <div class="hero-footer">
+        <button class="active-color-pill m3-ripple" onclick="openThemeSheet()">
+          <span class="color-dot"></span>
+          <span>رنگ فعال: <b id="activeColorName">کله‌غازی</b> (۳۰ رنگ)</span>
+        </button>
+
+        <!-- Unlockable Achievement Badges (Crisp Inline SVGs) -->
+        <div class="badge-row" aria-label="نشان‌های افتخار">
+          <div class="mini-badge" id="badgeFirst" title="اولین برد">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4Zm1 15h8v2H8v-2Zm3-3.5h2V19h-2v-3.5Z"/></svg>
+          </div>
+          <div class="mini-badge" id="badgePro" title="۲۰+ امتیاز">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          </div>
+          <div class="mini-badge" id="badgeMaster" title="۵۰+ امتیاز">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m3 18 2-11 5 4 2-6 2 6 5-4 2 11H3Z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 1: CHESS (RESPONSIVE 2-COLUMN ON DESKTOP)
+         ====================================================================== -->
+    <section class="tab active" id="tab-chess">
+      <div class="sec-header">
+        <h2 class="sec-title">
+          <span class="title-orb">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2ZM10.8 8.3h2.4l1 2.7c.7.4 2.1 1.2 2.6 2.3.3.8.1 1.6-.4 2.2H7.6c-.5-.6-.7-1.4-.4-2.2.5-1.1 1.9-1.9 2.6-2.3l1-2.7ZM6.8 17.5h10.4l.8 2.4a1.5 1.5 0 0 1-1.4 2H7.4a1.5 1.5 0 0 1-1.4-2l.8-2.4Z"/></svg>
+          </span>
+          شطرنج هوشمند
+        </h2>
+      </div>
+
+      <div class="m3-card">
+        <div class="chess-top">
+          <div class="turn-pill" id="chessTurn">نوبت: شما (سفید) <span class="pulse-dot"></span></div>
+          <button class="m3-btn m3-btn-tonal m3-ripple" style="height:42px;padding:0 18px" onclick="newChessGame()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/></svg>
+            بازی جدید
+          </button>
+        </div>
+
+        <div class="chess-layout">
+          <div class="board-frame"><div class="board" id="board" role="grid" aria-label="صفحه شطرنج"></div></div>
+          <div class="chess-side">
+            <div class="cap-grid">
+              <div class="cap-box">
+                <div class="muted" style="font-size:11.5px;font-weight:700">گرفته‌شده توسط شما</div>
+                <div class="captured" id="capByWhite"></div>
+              </div>
+              <div class="cap-box">
+                <div class="muted" style="font-size:11.5px;font-weight:700">گرفته‌شده توسط ربات</div>
+                <div class="captured" id="capByBlack"></div>
+              </div>
+            </div>
+            <div class="banner" id="chessBanner"></div>
+            <div>
+              <div class="muted" style="font-size:12px;font-weight:800">تاریخچه حرکت‌ها</div>
+              <div class="movelist" id="moveList">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: ARCADE HUB (RPS + GUESS RADAR + TRUE 3D DICE)
+         ====================================================================== -->
+    <section class="tab" id="tab-games">
+      <div id="games-hub">
+        <div class="sec-header">
+          <h2 class="sec-title">
+            <span class="title-orb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/></svg>
+            </span>
+            آرکید و مینی‌بازی‌ها
+          </h2>
+        </div>
+
+        <div class="arcade-grid">
+          <button class="arcade-card m3-ripple" onclick="openSubgame('rps')">
+            <div class="arcade-art pri">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <circle class="vec-pulse" cx="24" cy="24" r="19" fill="var(--md-primary)" opacity="0.22"/>
+                <g class="vec-wiggle">
+                  <rect x="14" y="19" width="20" height="17" rx="8" fill="var(--md-primary)"/>
+                  <rect x="15" y="11" width="5.5" height="14" rx="2.75" fill="var(--md-on-primary-container)"/>
+                  <rect x="21.5" y="9" width="5.5" height="16" rx="2.75" fill="var(--md-on-primary-container)"/>
+                  <rect x="28" y="12" width="5.5" height="13" rx="2.75" fill="var(--md-on-primary-container)"/>
+                  <circle cx="19" cy="28" r="2" fill="var(--md-on-primary)"/>
+                  <circle cx="29" cy="28" r="2" fill="var(--md-on-primary)"/>
+                </g>
+              </svg>
+            </div>
+            <div class="arcade-meta">
+              <h3>سنگ، کاغذ، قیچی</h3>
+              <p>رقابت ۳ دوری با ربات هوشمند و امتیاز فوری</p>
+            </div>
+            <div class="arcade-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></div>
+          </button>
+
+          <button class="arcade-card m3-ripple" onclick="openSubgame('guess')">
+            <div class="arcade-art sec">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="19" fill="var(--md-secondary)" opacity="0.2"/>
+                <circle class="vec-pulse" cx="24" cy="24" r="14" stroke="var(--md-secondary)" stroke-width="2.6"/>
+                <circle cx="24" cy="24" r="8" stroke="var(--md-secondary)" stroke-width="2.6" opacity="0.75"/>
+                <line class="vec-spin-slow" x1="24" y1="24" x2="24" y2="8" stroke="var(--md-on-secondary-container)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="4" fill="var(--md-secondary)"/>
+                <circle class="vec-spark" cx="32" cy="16" r="3" fill="var(--md-amber)"/>
+              </svg>
+            </div>
+            <div class="arcade-meta">
+              <h3>رادار حدس عدد</h3>
+              <p>عدد مخفی بین ۱ تا ۱۰۰ را با رادار زنده پیدا کن</p>
+            </div>
+            <div class="arcade-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></div>
+          </button>
+
+          <button class="arcade-card m3-ripple" onclick="openSubgame('dice')">
+            <div class="arcade-art ter">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <g class="vec-bob">
+                  <rect x="9" y="9" width="30" height="30" rx="10" fill="var(--md-tertiary)"/>
+                  <circle cx="18" cy="18" r="2.8" fill="var(--md-tertiary-container)"/>
+                  <circle cx="30" cy="18" r="2.8" fill="var(--md-tertiary-container)"/>
+                  <circle cx="24" cy="24" r="2.8" fill="var(--md-tertiary-container)"/>
+                  <circle cx="18" cy="30" r="2.8" fill="var(--md-tertiary-container)"/>
+                  <circle cx="30" cy="30" r="2.8" fill="var(--md-tertiary-container)"/>
+                </g>
+                <circle class="vec-spark" cx="40" cy="9" r="2.5" fill="var(--md-amber)"/>
+              </svg>
+            </div>
+            <div class="arcade-meta">
+              <h3>تاس سه‌بعدی شانس</h3>
+              <p>مکعب سه‌بعدی واقعی بچرخان و با شش جایزه بگیر</p>
+            </div>
+            <div class="arcade-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUBGAME: RPS -->
+      <div class="subgame" id="sub-rps">
+        <div class="sec-header">
+          <h2 class="sec-title">سنگ، کاغذ، قیچی</h2>
+          <button class="m3-btn m3-btn-tonal m3-ripple" style="height:40px;padding:0 18px" onclick="closeSubgames()">بازگشت</button>
+        </div>
+        <div class="m3-card center">
+          <div class="chip-row">
+            <span class="m3-chip">تو: <b id="rpsYou">۰</b></span>
+            <span class="m3-chip">دور <b id="rpsRound">۱</b></span>
+            <span class="m3-chip">ربات: <b id="rpsBot">۰</b></span>
+          </div>
+          <div class="rps-stage">
+            <div class="rps-count" id="rpsCount">آماده‌ای؟</div>
+            <div class="rps-duel">
+              <div><div class="hand-orb" id="rpsYouHand">❓</div><div class="muted" style="font-size:13px;font-weight:700">تو</div></div>
+              <div class="vs-blob">VS</div>
+              <div><div class="hand-orb" id="rpsBotHand">❓</div><div class="muted" style="font-size:13px;font-weight:700">ربات</div></div>
+            </div>
+          </div>
+          <div class="rps-picker">
+            <button class="pick-btn m3-ripple" onclick="rpsPick('rock',this)" aria-label="سنگ">✊</button>
+            <button class="pick-btn m3-ripple" onclick="rpsPick('paper',this)" aria-label="کاغذ">✋</button>
+            <button class="pick-btn m3-ripple" onclick="rpsPick('scissors',this)" aria-label="قیچی">✌️</button>
+          </div>
+          <p id="rpsResult" style="font-weight:800;min-height:28px;margin:8px 0"></p>
+          <div class="btn-row"><button class="m3-btn m3-btn-tonal m3-ripple" onclick="rpsReset()">شروع دوباره</button></div>
+        </div>
+      </div>
+
+      <!-- SUBGAME: GUESS -->
+      <div class="subgame" id="sub-guess">
+        <div class="sec-header">
+          <h2 class="sec-title">رادار حدس عدد</h2>
+          <button class="m3-btn m3-btn-tonal m3-ripple" style="height:40px;padding:0 18px" onclick="closeSubgames()">بازگشت</button>
+        </div>
+        <div class="m3-card center">
+          <svg class="radar-svg" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+            <circle cx="36" cy="36" r="32" fill="var(--md-primary-container)" opacity="0.45"/>
+            <circle cx="36" cy="36" r="22" stroke="var(--md-primary)" stroke-width="2" opacity="0.4"/>
+            <circle cx="36" cy="36" r="11" stroke="var(--md-primary)" stroke-width="2" opacity="0.65"/>
+            <line class="radar-sweep" x1="36" y1="36" x2="36" y2="8" stroke="var(--md-primary)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="36" cy="36" r="4.5" fill="var(--md-primary)"/>
+          </svg>
+
+          <p style="font-weight:800;margin:0 0 4px">یک عدد مخفی بین ۱ تا ۱۰۰ انتخاب شده!</p>
+          <p class="muted" style="font-size:12.5px;margin:0">هرچه نزدیک‌تر شوی، نوار رادار پرتر می‌شود</p>
+
+          <div class="radar-track"><div class="radar-fill" id="radarFill"></div></div>
+
+          <div class="m3-input-box">
+            <input id="guessInput" type="number" inputmode="numeric" min="1" max="100" placeholder="عدد را وارد کن..." autocomplete="off">
+          </div>
+          <div class="btn-row" style="margin-top:18px">
+            <button class="m3-btn m3-btn-primary m3-ripple" onclick="doGuess()">بررسی حدس</button>
+            <button class="m3-btn m3-btn-tonal m3-ripple" onclick="newGuessGame()">بازی جدید</button>
+          </div>
+          <p id="guessHint" style="font-weight:800;margin:16px 0 12px;min-height:26px"></p>
+          <span class="m3-chip">تلاش‌ها: <b id="guessCount">۰</b></span>
+        </div>
+      </div>
+
+      <!-- SUBGAME: 3D DICE -->
+      <div class="subgame" id="sub-dice">
+        <div class="sec-header">
+          <h2 class="sec-title">تاس سه‌بعدی شانس</h2>
+          <button class="m3-btn m3-btn-tonal m3-ripple" style="height:40px;padding:0 18px" onclick="closeSubgames()">بازگشت</button>
+        </div>
+        <div class="m3-card center">
+          <div class="dice-scene">
+            <div class="cube" id="diceCube">
+              <div class="face f1"><span></span><span></span><span></span><span></span><span class="pip"></span><span></span><span></span><span></span><span></span></div>
+              <div class="face f2"><span class="pip"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="pip"></span></div>
+              <div class="face f3"><span class="pip"></span><span></span><span></span><span></span><span class="pip"></span><span></span><span></span><span></span><span class="pip"></span></div>
+              <div class="face f4"><span class="pip"></span><span></span><span class="pip"></span><span></span><span></span><span></span><span class="pip"></span><span></span><span class="pip"></span></div>
+              <div class="face f5"><span class="pip"></span><span></span><span class="pip"></span><span></span><span class="pip"></span><span></span><span class="pip"></span><span></span><span class="pip"></span></div>
+              <div class="face f6"><span class="pip"></span><span></span><span class="pip"></span><span class="pip"></span><span></span><span class="pip"></span><span class="pip"></span><span></span><span class="pip"></span></div>
+            </div>
+          </div>
+          <p id="diceResult" style="font-size:16px;font-weight:900;margin:8px 0 14px">دکمه زیر را بزن تا تاس بچرخد!</p>
+          <div class="btn-row"><button class="m3-btn m3-btn-primary m3-ripple" onclick="rollDice()">پرتاب تاس سه‌بعدی</button></div>
+          <div style="margin-top:16px"><span class="m3-chip">بهترین پرتاب تو: <b id="diceBest">—</b></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: QUIZ
+         ====================================================================== -->
+    <section class="tab" id="tab-quiz">
+      <div class="sec-header">
+        <h2 class="sec-title">
+          <span class="title-orb">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </span>
+          چالش کوئیز
+        </h2>
+      </div>
+
+      <div class="m3-card">
+        <div class="quiz-hero">
+          <div class="quiz-hero-art">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <g class="vec-bob">
+                <path d="M24 9c-7.2 0-13 5.6-13 12.6 0 4.6 2.5 8.6 6.2 10.8 1 .6 1.8 1.6 1.8 2.8v1.8h10v-1.8c0-1.2.8-2.2 1.8-2.8 3.7-2.2 6.2-6.2 6.2-10.8C37 14.6 31.2 9 24 9Z" fill="var(--md-primary)"/>
+                <rect x="19" y="38.5" width="10" height="3.5" rx="1.75" fill="var(--md-on-primary-container)"/>
+                <path d="M21 22l2.5 2.5L28 19" stroke="var(--md-on-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <circle class="vec-spark" cx="10" cy="11" r="2.4" fill="var(--md-amber)"/>
+              <circle class="vec-spark-d" cx="39" cy="12" r="2.2" fill="var(--md-tertiary)"/>
+            </svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:900;font-size:14.5px">آزمون هوش و اطلاعات عمومی</div>
+            <div class="muted" style="font-size:12px;margin-top:2px">با ۵ پاسخ صحیح، نشان برنده می‌گیری!</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="m3-chip" id="quizProgress">سوال ۱ از ۸</span>
+          <span class="m3-chip">امتیاز: <b id="quizScore">۰</b></span>
+        </div>
+        <div class="quiz-track"><div class="quiz-fill" id="quizBarFill"></div></div>
+        <p id="quizQ" style="font-size:17px;font-weight:900;line-height:1.7;margin:6px 0 16px"></p>
+        <div id="quizOpts"></div>
+        <p id="quizFeedback" class="center" style="font-weight:800;min-height:26px;margin:14px 0 4px"></p>
+        <div class="btn-row">
+          <button class="m3-btn m3-btn-sec m3-ripple" id="quizNext" style="display:none" onclick="quizNext()">سوال بعدی ←</button>
+          <button class="m3-btn m3-btn-primary m3-ripple" id="quizRestart" style="display:none" onclick="quizStart()">شروع دوباره چالش</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: AI CHAT
+         ====================================================================== -->
+    <section class="tab" id="tab-chat">
+      <div class="sec-header">
+        <h2 class="sec-title">
+          <span class="title-orb">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4M8.5 4h7"/></svg>
+          </span>
+          دستیار هوش مصنوعی
+        </h2>
+      </div>
+
+      <div class="m3-card">
+        <div class="bot-stage">
+          <div class="bot-stage-blob" aria-hidden="true"></div>
+          <div class="bot-stage-blob-2" aria-hidden="true"></div>
+
+          <div class="bot-status-pill">
+            <span class="bot-online-dot"></span>
+            <span>آنلاین • پاسخ‌دهی آنی در تلگرام</span>
+          </div>
+
+          <div class="bot-orbit-scene">
+            <div class="bot-orbit-ring" aria-hidden="true">
+              <div class="bot-orbit-sat sat-1">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.2L20 9.6l-5.6 2.4L12 17.2l-2.4-5.2L4 9.6l5.6-2.4L12 2z"/></svg>
+              </div>
+              <div class="bot-orbit-sat sat-2">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              </div>
+              <div class="bot-orbit-sat sat-3">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+
+            <div class="bot-svg-wrap">
+              <svg width="84" height="84" viewBox="0 0 80 80" fill="none">
+                <g class="bot-antenna">
+                  <line x1="40" y1="10" x2="40" y2="22" stroke="var(--md-primary)" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="40" cy="9" r="5" fill="var(--md-amber)"/>
+                </g>
+                <rect x="15" y="22" width="50" height="36" rx="17" fill="var(--md-surface)"/>
+                <rect x="22" y="29" width="36" height="21" rx="10.5" fill="var(--md-bg)"/>
+                <circle class="bot-eye" cx="32.5" cy="39.5" r="4.2" fill="var(--md-primary)"/>
+                <circle class="bot-eye" cx="47.5" cy="39.5" r="4.2" fill="var(--md-primary)"/>
+                <path d="M36 45.5c1.5 1.4 6.5 1.4 8 0" stroke="var(--md-secondary)" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="9" y="34" width="6" height="12" rx="3" fill="var(--md-primary)"/>
+                <rect x="65" y="34" width="6" height="12" rx="3" fill="var(--md-primary)"/>
+                <rect class="wave-bar" x="29" y="63" width="4" height="8" rx="2" fill="var(--md-primary)"/>
+                <rect class="wave-bar" x="35.5" y="60" width="4" height="12" rx="2" fill="var(--md-secondary)"/>
+                <rect class="wave-bar" x="42" y="61" width="4" height="11" rx="2" fill="var(--md-tertiary)"/>
+                <rect class="wave-bar" x="48.5" y="63" width="4" height="8" rx="2" fill="var(--md-primary)"/>
+              </svg>
+            </div>
+          </div>
+
+          <h3 style="position:relative;z-index:1;margin:0 0 6px;font-size:19px;font-weight:900">دستیار هوشمند ایرنا</h3>
+          <p class="muted" style="position:relative;z-index:1;margin:0;font-size:13px;line-height:1.8">
+            پاسخ به سوالات، تولید محتوا، شعر و ترجمه سریع در تلگرام با <b>@irnairanabot</b>
+          </p>
+        </div>
+
+        <!-- Interactive Capabilities Switcher -->
+        <div class="bot-caps">
+          <button class="cap-chip-card m3-ripple active" onclick="setBotDemo(0, this)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+            <span>پرسش و پاسخ</span>
+          </button>
+          <button class="cap-chip-card m3-ripple" onclick="setBotDemo(1, this)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
+            <span>شعر و متن</span>
+          </button>
+          <button class="cap-chip-card m3-ripple" onclick="setBotDemo(2, this)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span>ترجمه سریع</span>
+          </button>
+        </div>
+
+        <a class="tg-cta m3-ripple" href="https://t.me/irnairanabot" target="_blank">
+          <svg class="cta-plane" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 14.8 21.5l-3.8-8.5-8.5-3.8 19-6.7Z"/></svg>
+          شروع گفتگو با @irnairanabot
+        </a>
+
+        <div class="chat-box">
+          <div class="chat-box-head">
+            <span>پیش‌نمایش زنده گفتگو</span>
+            <span style="color:var(--md-primary)">نمونه تعاملی</span>
+          </div>
+          <div id="botDemoMessages" style="display:flex;flex-direction:column;gap:8px">
+            <div class="bubble me">سلام! پایتخت فرانسه کجاست؟</div>
+            <div class="bubble bot">سلام! 👋 پایتخت فرانسه شهر زیبای پاریس است. 🗼</div>
+          </div>
+          <div class="typing-bubble" aria-label="ربات آماده پاسخگویی است">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Floating Rounded Right Side Menu Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside class="floating-drawer" id="sideDrawer" role="dialog" aria-label="منوی اصلی">
+  <div class="drawer-header">
+    <div style="font-size:15px;font-weight:900">منو و تنظیمات</div>
+    <button class="apple-btn m3-ripple" style="width:36px;height:36px;border-radius:13px" onclick="closeDrawer()" aria-label="بستن منو">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-profile">
+    <div class="drawer-avatar">
+      <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="13" r="6" fill="var(--md-primary)"/>
+        <path d="M7 29c0-5.5 4.9-9 11-9s11 3.5 11 9" fill="var(--md-primary)" opacity="0.65"/>
+        <circle class="vec-spark" cx="29" cy="8" r="2.5" fill="var(--md-amber)"/>
+      </svg>
+    </div>
+    <div style="flex:1;min-width:0">
+      <div style="font-weight:900;font-size:13.5px">بازیکن ایرنا</div>
+      <div style="font-size:11px;opacity:0.85;margin-top:2px" id="drawerRankText">سطح ۱ • تازه‌کار</div>
     </div>
   </div>
-</section>
 
-<!-- ============ DICE ============ -->
-<section class="tab" id="tab-dice">
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg>تاس</h2>
-  <div class="card center">
-    <div class="dice" id="diceFace">🎲</div>
-    <p class="big" id="diceResult">روی دکمه بزن و تاس بنداز!</p>
-    <button class="btn btn-filled" onclick="rollDice()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg>تاس بنداز</button>
-    <p class="muted">بهترین پرتاب تو: <b id="diceBest">—</b></p>
-  </div>
-</section>
+  <div class="drawer-scroll">
+    <div class="drawer-sec-label">بخش‌های بازی</div>
+    <button class="drawer-item m3-ripple" onclick="navFromDrawer('chess', 0)">
+      <div class="drawer-item-ic pri">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8Zm-1 5.4h2l.9 2.5c.6.35 1.9 1.1 2.4 2.1.3.7.1 1.4-.4 2H8.1c-.5-.6-.7-1.3-.4-2 .5-1 1.8-1.75 2.4-2.1l.9-2.5Zm-3.8 9.6h9.6l.8 2.3a1.4 1.4 0 0 1-1.3 1.9H7.7a1.4 1.4 0 0 1-1.3-1.9l.8-2.3Z"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>شطرنج هوشمند</b><span>رقابت با ربات</span></div>
+      <svg class="drawer-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="drawer-item m3-ripple" onclick="navFromDrawer('games', 1)">
+      <div class="drawer-item-ic sec">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>آرکید و مینی‌بازی</b><span>سنگ‌کاغذ، رادار، تاس</span></div>
+      <svg class="drawer-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="drawer-item m3-ripple" onclick="navFromDrawer('quiz', 2)">
+      <div class="drawer-item-ic ter">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>چالش کوئیز</b><span>اطلاعات عمومی</span></div>
+      <svg class="drawer-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="drawer-item m3-ripple" onclick="navFromDrawer('chat', 3)">
+      <div class="drawer-item-ic pri">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4M8.5 4h7"/><circle cx="9.2" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>دستیار هوش مصنوعی</b><span>چت مستقیم در تلگرام</span></div>
+      <svg class="drawer-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
 
-<!-- ============ AI CHAT ============ -->
-<section class="tab" id="tab-chat">
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10" rx="2.5"/><path d="M12 8.5V4.5M8.5 4.5h7"/><circle cx="9.3" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/></svg>چت هوش مصنوعی</h2>
-  <div class="card">
-    <p class="big">چت زنده با هوش مصنوعی <b>داخل خود تلگرام</b> و با ربات <b>@irnairanabot</b> انجام می‌شود — نه اینجا. برای شروع گفتگو، روی دکمه زیر بزن تا ربات در تلگرام باز شود و پیامت را بفرست.</p>
-    <a class="tgbtn" href="https://t.me/irnairanabot" target="_blank"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 14.8 21.5l-3.8-8.5-8.5-3.8 19-6.7Z"/></svg>باز کردن چت با @irnairanabot در تلگرام</a>
-    <p class="hint" style="margin-top:12px">در چت تلگرام می‌توانی سوال بپرسی، متن بخواهی، ترجمه بگیری و با هوش مصنوعی گفتگو کنی. پاسخ‌ها همان‌جا در تلگرام برایت می‌آیند.</p>
-    <div class="sample-label">▼ نمونه گفتگو (فقط نمونه نمایشی — پاسخ زنده نیست)</div>
-    <div class="sample">
-      <div class="msg me">سلام! پایتخت فرانسه کجاست؟</div>
-      <div class="msg bot">سلام! 👋 پایتخت فرانسه شهر پاریس است. 🗼</div>
-      <div class="msg me">یک شعر کوتاه درباره بهار بگو</div>
-      <div class="msg bot">بهار آمد و گل‌ها شکفتند، 🌸<br>دل‌ها دوباره شاد و خندیدند.</div>
+    <div class="drawer-sec-label">تنظیمات ظاهری</div>
+    <button class="drawer-item m3-ripple" onclick="closeDrawer(); openThemeSheet();">
+      <div class="drawer-item-ic amb">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.5 0-.4-.2-.7-.4-1-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-9-10-9Z"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>۳۰ رنگ متریال ۳</b><span>پالت Material You</span></div>
+      <svg class="drawer-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <!-- Ripple Effect Color Selector inside Drawer -->
+    <div class="ripple-picker-block">
+      <div class="ripple-picker-head">
+        <span style="display:flex;align-items:center;gap:6px">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--md-primary)" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" opacity="0.65"/><circle cx="12" cy="12" r="10.5" opacity="0.35"/></svg>
+          رنگ افکت ریپل
+        </span>
+        <span class="muted" id="rippleColorLabel">نقره‌ای</span>
+      </div>
+      <div class="ripple-dots" id="drawerRippleDots"></div>
     </div>
-    <p class="hint">⚠️ این گفتگوی بالا فقط یک نمونه نمایشی است و پاسخ زنده هوش مصنوعی نیست. برای چت واقعی، دکمه تلگرام بالا را بزن.</p>
-  </div>
-</section>
-</main>
 
-<nav class="m3-nav" id="mainNav" aria-label="منوی اصلی">
-  <button class="nav-dest active" data-tab="chess" onclick="showTab('chess',this)" aria-label="شطرنج">
-    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6Z" fill="currentColor" stroke="none"/><path d="M11 7.5h2l.8 2.4c.6.35 1.9 1.05 2.35 2.05.3.65.15 1.35-.35 1.85H8.2c-.5-.5-.65-1.2-.35-1.85.45-1 1.75-1.7 2.35-2.05L11 7.5Z" fill="currentColor" stroke="none"/><path d="M7.2 17.5h9.6l.75 2.3a1.4 1.4 0 0 1-1.33 1.8H7.78a1.4 1.4 0 0 1-1.33-1.8l.75-2.3Z" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">شطرنج</span>
-  </button>
-  <button class="nav-dest" data-tab="rps" onclick="showTab('rps',this)" aria-label="سنگ کاغذ قیچی">
-    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.4" r="1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">سنگ‌کاغذقیچی</span>
-  </button>
-  <button class="nav-dest" data-tab="guess" onclick="showTab('guess',this)" aria-label="حدس عدد">
-    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">حدس عدد</span>
-  </button>
-  <button class="nav-dest" data-tab="quiz" onclick="showTab('quiz',this)" aria-label="کوئیز">
-    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">کوئیز</span>
-  </button>
-  <button class="nav-dest" data-tab="dice" onclick="showTab('dice',this)" aria-label="تاس">
-    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">تاس</span>
-  </button>
-  <button class="nav-dest" data-tab="chat" onclick="showTab('chat',this)" aria-label="هوش مصنوعی">
-    <span class="nav-indicator"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10" rx="2.5"/><path d="M12 8.5V4.5M8.5 4.5h7"/><circle cx="9.3" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/></svg></span><span class="nav-label">هوش‌مصنوعی</span>
-  </button>
-</nav>
+    <button class="drawer-item m3-ripple" onclick="toggleSoundFx()">
+      <div class="drawer-item-ic pri">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>صدای بازی‌ها</b><span>افکت کلیک و برد</span></div>
+      <div class="m3-switch on" id="soundSwitch"><span class="m3-switch-thumb"></span></div>
+    </button>
+
+    <button class="drawer-item m3-ripple" onclick="toggleTheme()">
+      <div class="drawer-item-ic sec">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>حالت شب و روز</b><span>تاریک / روشن</span></div>
+      <div class="m3-switch on" id="drawerThemeSwitch"><span class="m3-switch-thumb"></span></div>
+    </button>
+
+    <button class="drawer-item m3-ripple" onclick="toggleResetConfirm(true)">
+      <div class="drawer-item-ic err">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </div>
+      <div class="drawer-item-text"><b>بازنشانی امتیاز</b><span>صفر کردن آمار</span></div>
+    </button>
+
+    <div class="reset-confirm-bar" id="resetConfirmBar">
+      <span>امتیازها صفر شود؟</span>
+      <div style="display:flex;gap:6px">
+        <button class="m3-btn m3-btn-primary m3-ripple" style="height:28px;padding:0 11px;font-size:11px" onclick="confirmResetStats()">بله</button>
+        <button class="m3-btn m3-btn-tonal m3-ripple" style="height:28px;padding:0 11px;font-size:11px" onclick="toggleResetConfirm(false)">خیر</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Floating Expressive M3 Bottom Navigation (Clean Isolated Ripples) -->
+<div class="nav-dock-wrap">
+  <nav class="m3-dock" aria-label="منوی اصلی">
+    <button class="dock-btn m3-ripple active" onclick="showTab('chess', 0)">
+      <span class="dock-pill-ic">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8Zm-1 5.4h2l.9 2.5c.6.35 1.9 1.1 2.4 2.1.3.7.1 1.4-.4 2H8.1c-.5-.6-.7-1.3-.4-2 .5-1 1.8-1.75 2.4-2.1l.9-2.5Zm-3.8 9.6h9.6l.8 2.3a1.4 1.4 0 0 1-1.3 1.9H7.7a1.4 1.4 0 0 1-1.3-1.9l.8-2.3Z"/></svg>
+      </span>
+      <span class="dock-lbl">شطرنج</span>
+    </button>
+    <button class="dock-btn m3-ripple" onclick="showTab('games', 1)">
+      <span class="dock-pill-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.6 2.8a2.6 2.6 0 0 1-4.6 1.1L15.6 16H8.4l-1.1 1.3a2.6 2.6 0 0 1-4.6-1.1l-.6-2.8A4.5 4.5 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.6" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.4" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="dock-lbl">آرکید</span>
+    </button>
+    <button class="dock-btn m3-ripple" onclick="showTab('quiz', 2)">
+      <span class="dock-pill-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.8-1.1 1.7"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="dock-lbl">کوئیز</span>
+    </button>
+    <button class="dock-btn m3-ripple" onclick="showTab('chat', 3)">
+      <span class="dock-pill-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4M8.5 4h7"/><circle cx="9.2" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="dock-lbl">ربات</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ========================================================================
+     30-COLOR MATERIAL DESIGN 3 THEME STUDIO BOTTOM SHEET
+     ======================================================================== -->
+<div class="sheet-backdrop" id="sheetBackdrop" onclick="closeThemeSheet()"></div>
+<div class="theme-sheet" id="themeSheet" role="dialog" aria-label="استودیو رنگ متریال دیزاین ۳">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <div class="sheet-title-wrap">
+      <div class="sheet-art">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+          <g class="vec-wiggle">
+            <circle cx="18" cy="18" r="14" fill="var(--md-primary)" opacity="0.22"/>
+            <path d="M18 6a12 12 0 0 0 0 24c1.3 0 2.3-1 2.3-2.2 0-.6-.2-1.1-.6-1.5-.3-.4-.5-.9-.5-1.4 0-1.2 1-2.2 2.2-2.2H24c3.3 0 6-2.7 6-6 0-6-5.4-10.7-12-10.7Z" fill="var(--md-primary)"/>
+            <circle cx="12.5" cy="16" r="2.2" fill="var(--md-on-primary)"/>
+            <circle cx="16.5" cy="11.5" r="2.2" fill="var(--md-amber)"/>
+            <circle cx="22.5" cy="12.5" r="2.2" fill="var(--md-tertiary)"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h3>استودیو رنگ متریال ۳</h3>
+        <span class="sheet-sub">هر دایره شامل ۳ تُن رنگی هماهنگ است (۳۰ پالت)</span>
+      </div>
+    </div>
+    <button class="m3-btn m3-btn-tonal m3-ripple" style="height:36px;padding:0 16px;font-size:13px" onclick="closeThemeSheet()">بستن</button>
+  </div>
+
+  <div class="mode-switch">
+    <button class="mode-opt m3-ripple" id="modeDarkBtn" onclick="setThemeMode('dark')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span>حالت تاریک</span>
+    </button>
+    <button class="mode-opt m3-ripple" id="modeLightBtn" onclick="setThemeMode('light')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span>حالت روشن</span>
+    </button>
+  </div>
+
+  <!-- Ripple Color Switcher in Theme Studio -->
+  <div class="sheet-ripple-bar">
+    <span style="font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--md-primary)" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" opacity="0.6"/><circle cx="12" cy="12" r="10.5" opacity="0.3"/></svg>
+      رنگ افکت ریپل: <b id="sheetRippleLabel" style="color:var(--md-primary)">نقره‌ای</b>
+    </span>
+    <div class="ripple-dots" id="sheetRippleDots"></div>
+  </div>
+
+  <div class="swatch-grid" id="swatchGrid"></div>
+</div>
 
 <script>
-/* ---------- Telegram WebApp (latest features) ---------- */
-let tg=null;
-function haptic(type,arg){
-  try{
-    if(!tg||!tg.HapticFeedback)return;
-    if(type==='impact')tg.HapticFeedback.impactOccurred(arg||'light');
-    else if(type==='select')tg.HapticFeedback.selectionChanged();
-    else if(type==='notify')tg.HapticFeedback.notificationOccurred(arg||'success');
-  }catch(e){}
-}
-try{
-  if(window.Telegram && Telegram.WebApp){
-    tg=Telegram.WebApp; tg.ready(); tg.expand();
-    try{tg.disableVerticalSwipes();}catch(e){}
-    try{tg.enableClosingConfirmation();}catch(e){}
-    if(tg.colorScheme==='dark'){document.documentElement.style.colorScheme='dark';}
-    const tp=tg.themeParams||{};
-    const r=document.documentElement.style;
-    if(tp.bg_color){r.setProperty('--md-sys-color-surface',tp.bg_color);r.setProperty('--bg',tp.bg_color);}
-    if(tp.secondary_bg_color){r.setProperty('--md-sys-color-surface-container',tp.secondary_bg_color);r.setProperty('--surface',tp.secondary_bg_color);}
-    if(tp.section_bg_color){r.setProperty('--md-sys-color-surface-container-high',tp.section_bg_color);r.setProperty('--surface2',tp.section_bg_color);}
-    if(tp.text_color){r.setProperty('--md-sys-color-on-surface',tp.text_color);r.setProperty('--text',tp.text_color);}
-    if(tp.hint_color){r.setProperty('--md-sys-color-on-surface-variant',tp.hint_color);r.setProperty('--muted',tp.hint_color);}
-    if(tp.button_color){r.setProperty('--md-sys-color-primary',tp.button_color);r.setProperty('--accent',tp.button_color);}
-    if(tp.button_text_color){r.setProperty('--md-sys-color-on-primary',tp.button_text_color);}
-    try{tg.setHeaderColor(tp.header_bg_color||tp.bg_color||'#141218');}catch(e){}
-    try{tg.setBackgroundColor(tp.bg_color||'#141218');}catch(e){}
-    // BackButton: returns to the chess (home) tab from any other tab
-    try{tg.BackButton.onClick(function(){showTab('chess');});}catch(e){}
-    // MainButton: only on the AI-chat tab, opens the bot chat in Telegram
-    try{
-      tg.MainButton.setText('باز کردن چت تلگرام');
-      tg.MainButton.onClick(function(){tg.openTelegramLink('https://t.me/irnairanabot');});
-    }catch(e){}
-    tg.onEvent('viewportChanged',function(){/* layout is fluid; nothing to do */});
-  }
-}catch(e){}
+/* ==========================================================================
+   1. MATERIAL DESIGN 3 DYNAMIC COLOR ENGINE (30 SEED COLORS — NO GRADIENTS)
+   ========================================================================== */
+const M3_COLORS = [
+  { name: 'کله‌غازی', h: 184, s: 78 },
+  { name: 'آبی تلگرام', h: 208, s: 82 },
+  { name: 'بنفش متریال', h: 262, s: 78 },
+  { name: 'زمردی', h: 152, s: 72 },
+  { name: 'زرشکی', h: 348, s: 78 },
+  { name: 'کهربایی', h: 36, s: 88 },
+  { name: 'مرجانی', h: 10, s: 82 },
+  { name: 'نیلی', h: 234, s: 74 },
+  { name: 'فیروزه‌ای', h: 172, s: 78 },
+  { name: 'آبی آسمانی', h: 198, s: 84 },
+  { name: 'لاجوردی', h: 222, s: 80 },
+  { name: 'سرمه‌ای', h: 228, s: 58 },
+  { name: 'ارغوانی', h: 288, s: 72 },
+  { name: 'سرخابی', h: 322, s: 78 },
+  { name: 'رزگلد', h: 340, s: 72 },
+  { name: 'یاقوتی', h: 356, s: 80 },
+  { name: 'نارنجی', h: 24, s: 88 },
+  { name: 'طلایی', h: 45, s: 86 },
+  { name: 'لیمویی', h: 78, s: 66 },
+  { name: 'پسته‌ای', h: 96, s: 56 },
+  { name: 'سبز جنگلی', h: 138, s: 62 },
+  { name: 'نعنایی', h: 162, s: 68 },
+  { name: 'اقیانوسی', h: 192, s: 74 },
+  { name: 'آبی یخی', h: 204, s: 58 },
+  { name: 'اسطوخودوس', h: 252, s: 68 },
+  { name: 'آلبالویی', h: 334, s: 74 },
+  { name: 'آجری', h: 16, s: 68 },
+  { name: 'شکلاتی', h: 26, s: 44 },
+  { name: 'زیتونی', h: 66, s: 48 },
+  { name: 'دودی', h: 215, s: 28 }
+];
 
-/* ---------- Shared score ---------- */
-let totalScore=0,totalWins=0;
-try{totalScore=+(localStorage.getItem('irnaScore')||0);totalWins=+(localStorage.getItem('irnaWins')||0);}catch(e){}
-const FA='۰۱۲۳۴۵۶۷۸۹'; const fa=n=>String(n).replace(/\d/g,d=>FA[d]);
-function saveScore(){try{localStorage.setItem('irnaScore',totalScore);localStorage.setItem('irnaWins',totalWins);}catch(e){}
-  document.getElementById('totalScore').textContent=fa(totalScore);
-  document.getElementById('totalWins').textContent=fa(totalWins);}
-function addScore(p,win){totalScore+=p; if(win)totalWins++; saveScore();}
-const TAB_IDS=['chess','rps','guess','quiz','dice','chat'];
-function showTab(id,btn){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('tab-'+id).classList.add('active');
-  document.querySelectorAll('.nav-dest').forEach(b=>b.classList.remove('active'));
-  const tabs=document.querySelectorAll('.nav-dest');
-  const idx=TAB_IDS.indexOf(id);
-  if(tabs[idx])tabs[idx].classList.add('active');
-  if(btn&&btn.classList)btn.classList.add('active');
-  if(tg){
-    try{if(id==='chess')tg.BackButton.hide();else tg.BackButton.show();}catch(e){}
-    try{if(id==='chat')tg.MainButton.show();else tg.MainButton.hide();}catch(e){}
+const SUN_ICON = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+const MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+/* Ripple Effect Color Presets (Silver Default) */
+const RIPPLE_PRESETS = [
+  { id: 'silver', name: 'نقره‌ای', swatch: '#cfd8e3', dark: 'rgba(218, 226, 236, 0.46)', light: 'rgba(138, 152, 170, 0.44)', onPriDark: 'rgba(235, 242, 250, 0.52)', onPriLight: 'rgba(238, 244, 250, 0.55)' },
+  { id: 'theme', name: 'همرنگ تم', swatch: 'var(--md-primary)' },
+  { id: 'gold', name: 'طلایی', swatch: '#f5b82e', dark: 'rgba(255, 206, 86, 0.45)', light: 'rgba(217, 150, 12, 0.38)', onPriDark: 'rgba(255, 224, 130, 0.52)', onPriLight: 'rgba(255, 230, 150, 0.54)' },
+  { id: 'ice', name: 'آبی یخی', swatch: '#5bc8ff', dark: 'rgba(104, 211, 255, 0.45)', light: 'rgba(26, 150, 224, 0.36)', onPriDark: 'rgba(180, 236, 255, 0.52)', onPriLight: 'rgba(205, 242, 255, 0.55)' },
+  { id: 'emerald', name: 'زمردی', swatch: '#47db8c', dark: 'rgba(82, 232, 146, 0.44)', light: 'rgba(24, 168, 92, 0.36)', onPriDark: 'rgba(175, 250, 205, 0.50)', onPriLight: 'rgba(200, 255, 220, 0.54)' },
+  { id: 'violet', name: 'ارغوانی', swatch: '#be84ff', dark: 'rgba(192, 132, 252, 0.45)', light: 'rgba(134, 68, 214, 0.36)', onPriDark: 'rgba(226, 200, 255, 0.52)', onPriLight: 'rgba(235, 215, 255, 0.54)' },
+  { id: 'coral', name: 'مرجانی', swatch: '#ff7b89', dark: 'rgba(255, 128, 138, 0.45)', light: 'rgba(224, 66, 84, 0.36)', onPriDark: 'rgba(255, 200, 205, 0.52)', onPriLight: 'rgba(255, 215, 220, 0.54)' }
+];
+
+let tg = null;
+let currentMode = 'dark';
+let currentColorIdx = 0;
+let currentRippleId = 'silver';
+try { currentRippleId = localStorage.getItem('irnaRippleId') || 'silver'; } catch (e) {}
+
+function haptic(type, arg) {
+  try {
+    if (!tg || !tg.HapticFeedback) return;
+    if (type === 'impact') tg.HapticFeedback.impactOccurred(arg || 'light');
+    else if (type === 'select') tg.HapticFeedback.selectionChanged();
+    else if (type === 'notify') tg.HapticFeedback.notificationOccurred(arg || 'success');
+  } catch (e) {}
+}
+
+function hslToHex(h, s, l) {
+  l /= 100;
+  s /= 100;
+  const k = n => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return '#' + [f(0), f(8), f(4)].map(x => Math.round(255 * x).toString(16).padStart(2, '0')).join('');
+}
+
+function applyMaterialTheme(idx, mode) {
+  currentColorIdx = idx;
+  currentMode = mode;
+  const seed = M3_COLORS[idx] || M3_COLORS[0];
+  const h = seed.h;
+  const s = seed.s;
+  const h2 = (h + 32) % 360;
+  const s2 = Math.max(24, Math.round(s * 0.56));
+  const h3 = (h + 62) % 360;
+  const s3 = Math.max(30, Math.round(s * 0.72));
+  const ns = Math.min(20, Math.round(s * 0.24));
+
+  const root = document.documentElement;
+  root.setAttribute('data-theme', mode);
+  const set = (k, v) => root.style.setProperty(k, v);
+
+  if (mode === 'dark') {
+    set('--md-bg', `hsl(${h}, ${ns}%, 7%)`);
+    set('--md-surface', `hsl(${h}, ${ns}%, 11.5%)`);
+    set('--md-surface-high', `hsl(${h}, ${ns}%, 16%)`);
+    set('--md-surface-highest', `hsl(${h}, ${ns}%, 21.5%)`);
+    set('--md-glass', `hsla(${h}, ${ns}%, 12%, 0.92)`);
+    set('--md-primary', `hsl(${h}, ${Math.min(92, s + 6)}%, 72%)`);
+    set('--md-on-primary', `hsl(${h}, ${Math.min(90, s)}%, 14%)`);
+    set('--md-primary-container', `hsl(${h}, ${Math.max(30, Math.round(s * 0.72))}%, 25%)`);
+    set('--md-on-primary-container', `hsl(${h}, ${Math.min(94, s + 8)}%, 90%)`);
+    set('--md-secondary', `hsl(${h2}, ${s2}%, 74%)`);
+    set('--md-secondary-container', `hsl(${h2}, ${s2}%, 23%)`);
+    set('--md-on-secondary-container', `hsl(${h2}, ${s2}%, 90%)`);
+    set('--md-tertiary', `hsl(${h3}, ${s3}%, 76%)`);
+    set('--md-tertiary-container', `hsl(${h3}, ${Math.round(s3 * 0.7)}%, 25%)`);
+    set('--md-on-tertiary-container', `hsl(${h3}, 88%, 91%)`);
+    set('--md-text', `hsl(${h}, 14%, 95%)`);
+    set('--md-muted', `hsl(${h}, 14%, 68%)`);
+    set('--elev-1', '0 4px 16px rgba(0,0,0,0.36), 0 1px 4px rgba(0,0,0,0.24)');
+    set('--elev-2', '0 12px 28px rgba(0,0,0,0.46), 0 3px 10px rgba(0,0,0,0.3)');
+    set('--elev-3', '0 18px 46px rgba(0,0,0,0.58), 0 6px 18px rgba(0,0,0,0.38)');
+  } else {
+    set('--md-bg', `hsl(${h}, ${Math.min(34, Math.round(s * 0.38))}%, 95.5%)`);
+    set('--md-surface', '#ffffff');
+    set('--md-surface-high', `hsl(${h}, ${Math.min(38, Math.round(s * 0.42))}%, 92.5%)`);
+    set('--md-surface-highest', `hsl(${h}, ${Math.min(42, Math.round(s * 0.45))}%, 88%)`);
+    set('--md-glass', `hsla(${h}, 30%, 99%, 0.92)`);
+    set('--md-primary', `hsl(${h}, ${Math.min(86, s)}%, 40%)`);
+    set('--md-on-primary', '#ffffff');
+    set('--md-primary-container', `hsl(${h}, ${Math.min(85, s)}%, 88%)`);
+    set('--md-on-primary-container', `hsl(${h}, ${Math.min(85, s)}%, 17%)`);
+    set('--md-secondary', `hsl(${h2}, ${s2}%, 38%)`);
+    set('--md-secondary-container', `hsl(${h2}, ${s2}%, 88%)`);
+    set('--md-on-secondary-container', `hsl(${h2}, ${s2}%, 17%)`);
+    set('--md-tertiary', `hsl(${h3}, ${s3}%, 42%)`);
+    set('--md-tertiary-container', `hsl(${h3}, 75%, 89%)`);
+    set('--md-on-tertiary-container', `hsl(${h3}, 75%, 18%)`);
+    set('--md-text', `hsl(${h}, 22%, 13%)`);
+    set('--md-muted', `hsl(${h}, 14%, 42%)`);
+    set('--elev-1', '0 4px 16px rgba(15,23,42,0.06), 0 1px 4px rgba(15,23,42,0.04)');
+    set('--elev-2', '0 12px 28px rgba(15,23,42,0.09), 0 4px 12px rgba(15,23,42,0.05)');
+    set('--elev-3', '0 20px 46px rgba(15,23,42,0.14), 0 6px 18px rgba(15,23,42,0.07)');
   }
+
+  applyRippleColor(currentRippleId, false);
+
+  document.getElementById('themeIcon').innerHTML = mode === 'dark' ? SUN_ICON : MOON_ICON;
+  document.getElementById('activeColorName').textContent = seed.name;
+  document.getElementById('modeDarkBtn').classList.toggle('active', mode === 'dark');
+  document.getElementById('modeLightBtn').classList.toggle('active', mode === 'light');
+  const dts = document.getElementById('drawerThemeSwitch');
+  if (dts) dts.classList.toggle('on', mode === 'dark');
+
+  document.querySelectorAll('.swatch-item').forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+
+  try {
+    localStorage.setItem('irnaM3Mode', mode);
+    localStorage.setItem('irnaM3ColorIdx', String(idx));
+  } catch (e) {}
+
+  if (tg) {
+    try {
+      const hexBg = mode === 'dark' ? hslToHex(h, ns, 7) : hslToHex(h, Math.min(34, Math.round(s * 0.38)), 95.5);
+      tg.setHeaderColor(hexBg);
+      tg.setBackgroundColor(hexBg);
+    } catch (e) {}
+  }
+}
+
+function applyRippleColor(id, withFeedback = true) {
+  const preset = RIPPLE_PRESETS.find(p => p.id === id) || RIPPLE_PRESETS[0];
+  currentRippleId = preset.id;
+  const root = document.documentElement;
+  const seed = M3_COLORS[currentColorIdx] || M3_COLORS[0];
+
+  if (preset.id === 'theme') {
+    if (currentMode === 'dark') {
+      root.style.setProperty('--ripple-tint', `hsla(${seed.h}, 85%, 76%, 0.38)`);
+      root.style.setProperty('--ripple-on-primary', `hsla(${seed.h}, 80%, 14%, 0.34)`);
+    } else {
+      root.style.setProperty('--ripple-tint', `hsla(${seed.h}, 78%, 42%, 0.30)`);
+      root.style.setProperty('--ripple-on-primary', 'rgba(255, 255, 255, 0.46)');
+    }
+  } else {
+    root.style.setProperty('--ripple-tint', currentMode === 'dark' ? preset.dark : preset.light);
+    root.style.setProperty('--ripple-on-primary', currentMode === 'dark' ? preset.onPriDark : preset.onPriLight);
+  }
+
+  const lbl1 = document.getElementById('rippleColorLabel');
+  const lbl2 = document.getElementById('sheetRippleLabel');
+  if (lbl1) lbl1.textContent = preset.name;
+  if (lbl2) lbl2.textContent = preset.name;
+
+  document.querySelectorAll('.ripple-dot-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.rippleId === preset.id);
+  });
+
+  try { localStorage.setItem('irnaRippleId', preset.id); } catch (e) {}
+  if (withFeedback) { haptic('select'); playTone(620, 0.05); }
+}
+
+function buildRipplePickers() {
+  ['drawerRippleDots', 'sheetRippleDots'].forEach(containerId => {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    box.innerHTML = '';
+    RIPPLE_PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'ripple-dot-btn m3-ripple' + (p.id === currentRippleId ? ' active' : '');
+      b.dataset.rippleId = p.id;
+      b.title = p.name;
+      b.setAttribute('aria-label', 'رنگ ریپل ' + p.name);
+      b.style.background = p.swatch;
+      b.onclick = () => applyRippleColor(p.id, true);
+      box.appendChild(b);
+    });
+  });
+}
+
+function buildSwatchGrid() {
+  const grid = document.getElementById('swatchGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  M3_COLORS.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'swatch-item m3-ripple' + (i === currentColorIdx ? ' selected' : '');
+    btn.setAttribute('aria-label', c.name);
+
+    const h2 = (c.h + 32) % 360;
+    const s2 = Math.max(28, Math.round(c.s * 0.62));
+    const h3 = (c.h + 62) % 360;
+    const s3 = Math.max(34, Math.round(c.s * 0.78));
+
+    const tonePrimary = hslToHex(c.h, Math.min(86, c.s), 52);
+    const toneSecondary = hslToHex(h2, s2, 74);
+    const toneTertiary = hslToHex(h3, s3, 36);
+
+    btn.innerHTML = `
+      <span class="swatch-pie-wrap">
+        <svg class="swatch-pie" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M 0 32 A 32 32 0 0 1 64 32 Z" fill="${tonePrimary}"/>
+          <path d="M 32 32 L 0 32 A 32 32 0 0 0 32 64 Z" fill="${toneTertiary}"/>
+          <path d="M 32 32 L 32 64 A 32 32 0 0 0 64 32 Z" fill="${toneSecondary}"/>
+        </svg>
+        <span class="swatch-check">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+      </span>
+      <span class="swatch-name">${c.name}</span>
+    `;
+    btn.onclick = () => { applyMaterialTheme(i, currentMode); haptic('select'); playTone(600, 0.05); };
+    grid.appendChild(btn);
+  });
+}
+
+function openThemeSheet() {
+  document.getElementById('sheetBackdrop').classList.add('open');
+  document.getElementById('themeSheet').classList.add('open');
   haptic('select');
+  playTone(540, 0.045);
 }
 
-/* ================= CHESS ================= */
-const UNI={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
-const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
-const FILES='abcdefgh';
-let board,turn,castling,ep,selected,legalSel,lastMove,history,moves,capW,capB,over,checkSq;
-function startBoard(){
-  const back=['r','n','b','q','k','b','n','r'];
-  board=Array.from({length:8},()=>Array(8).fill(null));
-  for(let c=0;c<8;c++){
-    board[0][c]={t:back[c],c:'b'}; board[1][c]={t:'p',c:'b'};
-    board[6][c]={t:'p',c:'w'}; board[7][c]={t:back[c],c:'w'};
+function closeThemeSheet() {
+  document.getElementById('sheetBackdrop').classList.remove('open');
+  document.getElementById('themeSheet').classList.remove('open');
+}
+
+function openDrawer() {
+  document.getElementById('drawerBackdrop').classList.add('open');
+  document.getElementById('sideDrawer').classList.add('open');
+  haptic('select');
+  playTone(520, 0.045);
+}
+
+function closeDrawer() {
+  document.getElementById('drawerBackdrop').classList.remove('open');
+  document.getElementById('sideDrawer').classList.remove('open');
+  toggleResetConfirm(false);
+}
+
+function navFromDrawer(tabId, idx) {
+  closeDrawer();
+  showTab(tabId, idx);
+}
+
+/* ---------- Web Audio Subtle Sound FX (No External URLs) ---------- */
+let soundEnabled = true;
+let audioCtx = null;
+try { soundEnabled = localStorage.getItem('irnaSound') !== '0'; } catch (e) {}
+
+function playTone(freq, dur) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function toggleSoundFx() {
+  soundEnabled = !soundEnabled;
+  try { localStorage.setItem('irnaSound', soundEnabled ? '1' : '0'); } catch (e) {}
+  document.getElementById('soundSwitch').classList.toggle('on', soundEnabled);
+  haptic('select');
+  if (soundEnabled) playTone(660, 0.08);
+}
+
+function toggleResetConfirm(show) {
+  const bar = document.getElementById('resetConfirmBar');
+  if (bar) bar.classList.toggle('show', show);
+}
+
+function confirmResetStats() {
+  totalScore = 0; totalWins = 0;
+  saveScore();
+  toggleResetConfirm(false);
+  haptic('notify', 'success');
+  playTone(440, 0.09);
+}
+
+function setThemeMode(mode) { applyMaterialTheme(currentColorIdx, mode); haptic('select'); playTone(580, 0.05); }
+function toggleTheme() { setThemeMode(currentMode === 'dark' ? 'light' : 'dark'); }
+
+/* ---------- Telegram WebApp Init ---------- */
+try {
+  const savedIdx = parseInt(localStorage.getItem('irnaM3ColorIdx') || '0', 10);
+  const validIdx = isNaN(savedIdx) || savedIdx < 0 || savedIdx >= M3_COLORS.length ? 0 : savedIdx;
+  if (window.Telegram && Telegram.WebApp) {
+    tg = Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    try { tg.disableVerticalSwipes(); } catch (e) {}
+    try { tg.enableClosingConfirmation(); } catch (e) {}
+    const savedMode = localStorage.getItem('irnaM3Mode') || (tg.colorScheme === 'light' ? 'light' : 'dark');
+    buildSwatchGrid();
+    buildRipplePickers();
+    applyMaterialTheme(validIdx, savedMode);
+    try { tg.BackButton.onClick(() => showTab('chess', 0)); } catch (e) {}
+  } else {
+    const savedMode = localStorage.getItem('irnaM3Mode') || 'dark';
+    buildSwatchGrid();
+    buildRipplePickers();
+    applyMaterialTheme(validIdx, savedMode);
+  }
+} catch (e) {
+  buildSwatchGrid();
+  buildRipplePickers();
+  applyMaterialTheme(0, 'dark');
+}
+
+/* ==========================================================================
+   2. EXPRESSIVE M3 RIPPLE ENGINE (CLEAN, COMPOSITOR-ONLY & ZERO SHAKING)
+   ========================================================================== */
+document.addEventListener('pointerdown', function (e) {
+  const host = e.target.closest('.m3-ripple');
+  if (!host || host.disabled) return;
+  host.querySelectorAll('.m3-ink.fade').forEach(old => old.remove());
+
+  const rect = host.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+
+  const ink = document.createElement('span');
+  ink.className = 'm3-ink';
+  ink.style.width = ink.style.height = (radius * 2) + 'px';
+  ink.style.left = (x - radius) + 'px';
+  ink.style.top = (y - radius) + 'px';
+  host.appendChild(ink);
+
+  const release = () => {
+    setTimeout(() => {
+      ink.classList.add('fade');
+      setTimeout(() => ink.remove(), 400);
+    }, 180);
+  };
+  window.addEventListener('pointerup', release, { once: true });
+  window.addEventListener('pointercancel', release, { once: true });
+}, { passive: true });
+
+function burstConfetti() {
+  const colors = ['#5cd8e2', '#ffca57', '#5ce089', '#ff8a8a', '#a6c8ff'];
+  for (let i = 0; i < 24; i++) {
+    const c = document.createElement('span');
+    c.className = 'confetti';
+    c.style.left = '50%';
+    c.style.top = '45%';
+    c.style.background = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.4);
+    const dist = 70 + Math.random() * 140;
+    c.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    c.style.setProperty('--dy', (Math.sin(angle) * dist - 40) + 'px');
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 1150);
   }
 }
-function newChessGame(){
-  startBoard(); turn='w'; castling={K:true,Q:true,k:true,q:true}; ep=null;
-  selected=null; legalSel=[]; lastMove=null; history=[]; moves=[]; capW=[]; capB=[]; over=false; checkSq=null;
-  document.getElementById('chessBanner').className='banner';
-  document.getElementById('moveList').textContent='—';
+
+/* ==========================================================================
+   3. NAVIGATION & SCORE
+   ========================================================================== */
+function showTab(id, idx) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  const target = document.getElementById('tab-' + id);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+  const btns = document.querySelectorAll('.dock-btn');
+  if (btns[idx]) btns[idx].classList.add('active');
+
+  document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
+  const rBtns = document.querySelectorAll('.rail-btn');
+  if (rBtns[idx]) rBtns[idx].classList.add('active');
+
+  if (id === 'games') closeSubgames();
+  if (tg) { try { id === 'chess' ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
+  haptic('select');
+  playTone(540, 0.045);
+}
+
+/* ---------- Interactive AI Bot Demo Switcher ---------- */
+const BOT_DEMOS = [
+  [
+    { me: true, text: 'سلام! پایتخت فرانسه کجاست؟' },
+    { me: false, text: 'سلام! 👋 پایتخت فرانسه شهر زیبای پاریس است. 🗼' }
+  ],
+  [
+    { me: true, text: 'یک بیت کوتاه درباره بهار بگو' },
+    { me: false, text: 'بهار آمد و گل‌ها شکفتند، 🌸<br>دل‌ها دوباره شاد و خندیدند.' }
+  ],
+  [
+    { me: true, text: 'این جمله را انگلیسی کن: امروز روز فوق‌العاده‌ای است!' },
+    { me: false, text: '✨ ترجمه:<br><b>Today is a wonderful day!</b>' }
+  ]
+];
+
+function setBotDemo(idx, btn) {
+  document.querySelectorAll('.cap-chip-card').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const box = document.getElementById('botDemoMessages');
+  if (!box) return;
+  box.innerHTML = '';
+  (BOT_DEMOS[idx] || BOT_DEMOS[0]).forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'bubble ' + (m.me ? 'me' : 'bot');
+    div.innerHTML = m.text;
+    box.appendChild(div);
+  });
+  haptic('select');
+  playTone(580, 0.045);
+}
+
+function openSubgame(name) {
+  document.getElementById('games-hub').style.display = 'none';
+  document.querySelectorAll('.subgame').forEach(s => s.classList.remove('active'));
+  document.getElementById('sub-' + name).classList.add('active');
+  haptic('select');
+  playTone(580, 0.05);
+}
+
+function closeSubgames() {
+  document.querySelectorAll('.subgame').forEach(s => s.classList.remove('active'));
+  document.getElementById('games-hub').style.display = 'block';
+}
+
+let totalScore = 0, totalWins = 0;
+try {
+  totalScore = +(localStorage.getItem('irnaScore') || 0);
+  totalWins = +(localStorage.getItem('irnaWins') || 0);
+} catch (e) {}
+const FA = '۰۱۲۳۴۵۶۷۸۹';
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+
+function saveScore() {
+  try { localStorage.setItem('irnaScore', totalScore); localStorage.setItem('irnaWins', totalWins); } catch (e) {}
+  document.getElementById('totalScore').textContent = fa(totalScore);
+  document.getElementById('totalWins').textContent = fa(totalWins);
+
+  const level = Math.floor(totalScore / 20) + 1;
+  const xpInLevel = totalScore % 20;
+  const ranks = ['تازه‌کار', 'جستجوگر', 'حرفه‌ای', 'استاد بازی', 'افسانه ایرنا'];
+  const rankName = ranks[Math.min(ranks.length - 1, level - 1)];
+
+  const lvlEl = document.getElementById('playerLevel');
+  const rnkEl = document.getElementById('playerRank');
+  const xpLbl = document.getElementById('xpLabel');
+  const xpBar = document.getElementById('xpFill');
+  const drwRnk = document.getElementById('drawerRankText');
+
+  if (lvlEl) lvlEl.textContent = fa(level);
+  if (rnkEl) rnkEl.textContent = rankName;
+  if (xpLbl) xpLbl.textContent = fa(xpInLevel) + ' / ۲۰ امتیاز';
+  if (xpBar) xpBar.style.width = Math.max(8, (xpInLevel / 20) * 100) + '%';
+  if (drwRnk) drwRnk.textContent = 'سطح ' + fa(level) + ' • ' + rankName;
+
+  const b1 = document.getElementById('badgeFirst');
+  const b2 = document.getElementById('badgePro');
+  const b3 = document.getElementById('badgeMaster');
+  if (b1) b1.classList.toggle('unlocked', totalWins >= 1);
+  if (b2) b2.classList.toggle('unlocked', totalScore >= 20);
+  if (b3) b3.classList.toggle('unlocked', totalScore >= 50);
+}
+function addScore(p, win) { totalScore += p; if (win) totalWins++; saveScore(); if (win) playTone(780, 0.14); }
+
+/* ==========================================================================
+   4. CHESS ENGINE (FULL LEGAL MOVES, CASTLING, EN PASSANT, AUTO-PROMOTION)
+   ========================================================================== */
+const UNI = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' }, b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+const VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+const FILES = 'abcdefgh';
+let board, turn, castling, ep, selected, legalSel, lastMove, moves, capW, capB, over, checkSq;
+
+function startBoard() {
+  const back = ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'];
+  board = Array.from({ length: 8 }, () => Array(8).fill(null));
+  for (let c = 0; c < 8; c++) {
+    board[0][c] = { t: back[c], c: 'b' }; board[1][c] = { t: 'p', c: 'b' };
+    board[6][c] = { t: 'p', c: 'w' }; board[7][c] = { t: back[c], c: 'w' };
+  }
+}
+
+function newChessGame() {
+  startBoard();
+  turn = 'w';
+  castling = { K: true, Q: true, k: true, q: true };
+  ep = null;
+  selected = null;
+  legalSel = [];
+  lastMove = null;
+  moves = [];
+  capW = [];
+  capB = [];
+  over = false;
+  checkSq = null;
+  document.getElementById('chessBanner').className = 'banner';
+  document.getElementById('moveList').textContent = '—';
+  updateChessStatus();
   renderBoard();
 }
-function inB(r,c){return r>=0&&r<8&&c>=0&&c<8;}
-function findKing(b,col){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]&&b[r][c].t==='k'&&b[r][c].c===col)return[r,c];return null;}
-function attacked(b,r,c,by){
-  for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++){
-    const p=b[rr][cc]; if(!p||p.c!==by)continue;
-    const dr=r-rr,dc=c-cc;
-    if(p.t==='p'){const d=by==='w'?-1:1; if(dr===d&&Math.abs(dc)===1)return true;}
-    else if(p.t==='n'){if((Math.abs(dr)===2&&Math.abs(dc)===1)||(Math.abs(dr)===1&&Math.abs(dc)===2))return true;}
-    else if(p.t==='k'){if(Math.abs(dr)<=1&&Math.abs(dc)<=1)return true;}
-    else{
-      const dirs=p.t==='b'?[[1,1],[1,-1],[-1,1],[-1,-1]]:p.t==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
-      for(const[dr2,dc2]of dirs){let nr=rr+dr2,nc=cc+dc2;
-        while(inB(nr,nc)){if(nr===r&&nc===c)return true; if(b[nr][nc])break; nr+=dr2; nc+=dc2;}}
+
+function inB(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+function findKing(b, col) { for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (b[r][c] && b[r][c].t === 'k' && b[r][c].c === col) return [r, c]; return null; }
+function attacked(b, r, c, by) {
+  for (let rr = 0; rr < 8; rr++) for (let cc = 0; cc < 8; cc++) {
+    const p = b[rr][cc]; if (!p || p.c !== by) continue;
+    const dr = r - rr, dc = c - cc;
+    if (p.t === 'p') { const d = by === 'w' ? -1 : 1; if (dr === d && Math.abs(dc) === 1) return true; }
+    else if (p.t === 'n') { if ((Math.abs(dr) === 2 && Math.abs(dc) === 1) || (Math.abs(dr) === 1 && Math.abs(dc) === 2)) return true; }
+    else if (p.t === 'k') { if (Math.abs(dr) <= 1 && Math.abs(dc) <= 1) return true; }
+    else {
+      const dirs = p.t === 'b' ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : p.t === 'r' ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (const [dr2, dc2] of dirs) {
+        let nr = rr + dr2, nc = cc + dc2;
+        while (inB(nr, nc)) { if (nr === r && nc === c) return true; if (b[nr][nc]) break; nr += dr2; nc += dc2; }
+      }
     }
   }
   return false;
 }
-function pseudo(b,col,cast,epSq){
-  const ms=[];
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-    const p=b[r][c]; if(!p||p.c!==col)continue;
-    const add=(tr,tc,extra)=>{if(inB(tr,tc))ms.push({from:[r,c],to:[tr,tc],piece:p.t,...(extra||{})});};
-    if(p.t==='p'){
-      const d=col==='w'?-1:1, start=col==='w'?6:1;
-      if(!b[r+d]||!b[r+d][c]){ add(r+d,c, r+d===(col==='w'?0:7)?{promo:true}:{}); if(r===start&&!b[r+2*d][c])add(r+2*d,c,{dbl:true}); }
-      for(const dc of[-1,1]){
-        const tr=r+d,tc=c+dc; if(!inB(tr,tc))continue;
-        if(b[tr][tc]&&b[tr][tc].c!==col)add(tr,tc,tr===(col==='w'?0:7)?{promo:true}:{});
-        else if(epSq&&epSq[0]===tr&&epSq[1]===tc)add(tr,tc,{ep:true});
+function pseudo(b, col, cast, epSq) {
+  const ms = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const p = b[r][c]; if (!p || p.c !== col) continue;
+    const add = (tr, tc, extra) => { if (inB(tr, tc)) ms.push({ from: [r, c], to: [tr, tc], piece: p.t, ...(extra || {}) }); };
+    if (p.t === 'p') {
+      const d = col === 'w' ? -1 : 1, start = col === 'w' ? 6 : 1;
+      if (inB(r + d, c) && !b[r + d][c]) {
+        add(r + d, c, r + d === (col === 'w' ? 0 : 7) ? { promo: true } : {});
+        if (r === start && inB(r + 2 * d, c) && !b[r + 2 * d][c]) add(r + 2 * d, c, { dbl: true });
       }
-    }else if(p.t==='n'){
-      for(const[dr,dc]of[[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]){
-        const tr=r+dr,tc=c+dc; if(inB(tr,tc)&&(!b[tr][tc]||b[tr][tc].c!==col))add(tr,tc);
+      for (const dc of [-1, 1]) {
+        const tr = r + d, tc = c + dc; if (!inB(tr, tc)) continue;
+        if (b[tr][tc] && b[tr][tc].c !== col) add(tr, tc, tr === (col === 'w' ? 0 : 7) ? { promo: true } : {});
+        else if (epSq && epSq[0] === tr && epSq[1] === tc) add(tr, tc, { ep: true });
       }
-    }else if(p.t==='k'){
-      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;
-        const tr=r+dr,tc=c+dc; if(inB(tr,tc)&&(!b[tr][tc]||b[tr][tc].c!==col))add(tr,tc);}
-      // castling
-      const row=col==='w'?7:0, K=col==='w'?'K':'k', Q=col==='w'?'Q':'q';
-      if(r===row&&c===4){
-        if(cast[K]&&!b[row][5]&&!b[row][6]&&b[row][7]&&b[row][7].t==='r'&&!attacked(b,row,4,col==='w'?'b':'w')&&!attacked(b,row,5,col==='w'?'b':'w')&&!attacked(b,row,6,col==='w'?'b':'w'))add(row,6,{castle:'K'});
-        if(cast[Q]&&!b[row][3]&&!b[row][2]&&!b[row][1]&&b[row][0]&&b[row][0].t==='r'&&!attacked(b,row,4,col==='w'?'b':'w')&&!attacked(b,row,3,col==='w'?'b':'w')&&!attacked(b,row,2,col==='w'?'b':'w'))add(row,2,{castle:'Q'});
+    } else if (p.t === 'n') {
+      for (const [dr, dc] of [[2, 1], [2, -1], [-2, 1], [-2, -1], [1, 2], [1, -2], [-1, 2], [-1, -2]]) {
+        const tr = r + dr, tc = c + dc; if (inB(tr, tc) && (!b[tr][tc] || b[tr][tc].c !== col)) add(tr, tc);
       }
-    }else{
-      const dirs=p.t==='b'?[[1,1],[1,-1],[-1,1],[-1,-1]]:p.t==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
-      for(const[dr,dc]of dirs){let tr=r+dr,tc=c+dc;
-        while(inB(tr,tc)){if(!b[tr][tc])add(tr,tc);else{if(b[tr][tc].c!==col)add(tr,tc);break;}tr+=dr;tc+=dc;}}
+    } else if (p.t === 'k') {
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const tr = r + dr, tc = c + dc; if (inB(tr, tc) && (!b[tr][tc] || b[tr][tc].c !== col)) add(tr, tc);
+      }
+      const row = col === 'w' ? 7 : 0, K = col === 'w' ? 'K' : 'k', Q = col === 'w' ? 'Q' : 'q';
+      if (r === row && c === 4) {
+        if (cast[K] && !b[row][5] && !b[row][6] && b[row][7] && b[row][7].t === 'r' && !attacked(b, row, 4, col === 'w' ? 'b' : 'w') && !attacked(b, row, 5, col === 'w' ? 'b' : 'w') && !attacked(b, row, 6, col === 'w' ? 'b' : 'w')) add(row, 6, { castle: 'K' });
+        if (cast[Q] && !b[row][3] && !b[row][2] && !b[row][1] && b[row][0] && b[row][0].t === 'r' && !attacked(b, row, 4, col === 'w' ? 'b' : 'w') && !attacked(b, row, 3, col === 'w' ? 'b' : 'w') && !attacked(b, row, 2, col === 'w' ? 'b' : 'w')) add(row, 2, { castle: 'Q' });
+      }
+    } else {
+      const dirs = p.t === 'b' ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : p.t === 'r' ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (const [dr, dc] of dirs) {
+        let tr = r + dr, tc = c + dc;
+        while (inB(tr, tc)) { if (!b[tr][tc]) add(tr, tc); else { if (b[tr][tc].c !== col) add(tr, tc); break; } tr += dr; tc += dc; }
+      }
     }
   }
   return ms;
 }
-function clone(b){return b.map(row=>row.map(p=>p?{...p}:null));}
-function doOn(b,m){
-  const nb=clone(b); const p=nb[m.from[0]][m.from[1]]; let captured=null;
-  if(m.ep){captured=nb[m.from[0]][m.to[1]]; nb[m.from[0]][m.to[1]]=null;}
-  else captured=nb[m.to[0]][m.to[1]];
-  nb[m.to[0]][m.to[1]]=m.promo?{t:'q',c:p.c}:p; nb[m.from[0]][m.from[1]]=null;
-  if(m.castle){const row=m.to[0];
-    if(m.to[1]===6){nb[row][5]=nb[row][7]; nb[row][7]=null;}
-    else{nb[row][3]=nb[row][0]; nb[row][0]=null;}}
-  return {nb,captured};
+function clone(b) { return b.map(row => row.map(p => p ? { ...p } : null)); }
+function doOn(b, m) {
+  const nb = clone(b); const p = nb[m.from[0]][m.from[1]]; let captured = null;
+  if (m.ep) { captured = nb[m.from[0]][m.to[1]]; nb[m.from[0]][m.to[1]] = null; }
+  else captured = nb[m.to[0]][m.to[1]];
+  nb[m.to[0]][m.to[1]] = m.promo ? { t: 'q', c: p.c } : p; nb[m.from[0]][m.from[1]] = null;
+  if (m.castle) {
+    const row = m.to[0];
+    if (m.to[1] === 6) { nb[row][5] = nb[row][7]; nb[row][7] = null; }
+    else { nb[row][3] = nb[row][0]; nb[row][0] = null; }
+  }
+  return { nb, captured };
 }
-function legalMoves(col){
-  return pseudo(board,col,castling,ep).filter(m=>{
-    const {nb}=doOn(board,m); const k=findKing(nb,col);
-    return k&&!attacked(nb,k[0],k[1],col==='w'?'b':'w');
+function legalMoves(col) {
+  return pseudo(board, col, castling, ep).filter(m => {
+    const { nb } = doOn(board, m); const k = findKing(nb, col);
+    return k && !attacked(nb, k[0], k[1], col === 'w' ? 'b' : 'w');
   });
 }
-function inCheck(col){const k=findKing(board,col); return k?attacked(board,k[0],k[1],col==='w'?'b':'w'):false;}
-function sqName(r,c){return FILES[c]+(8-r);}
-function applyMove(m){
-  const {nb,captured}=doOn(board,m); board=nb;
-  // update castling rights
-  if(m.piece==='k'){if(turn==='w'){castling.K=castling.Q=false;}else{castling.k=castling.q=false;}}
-  if(m.piece==='r'){if(m.from[0]===7&&m.from[1]===0)castling.Q=false; if(m.from[0]===7&&m.from[1]===7)castling.K=false;
-    if(m.from[0]===0&&m.from[1]===0)castling.q=false; if(m.from[0]===0&&m.from[1]===7)castling.k=false;}
-  if(m.to[0]===7&&m.to[1]===0)castling.Q=false; if(m.to[0]===7&&m.to[1]===7)castling.K=false;
-  if(m.to[0]===0&&m.to[1]===0)castling.q=false; if(m.to[0]===0&&m.to[1]===7)castling.k=false;
-  ep=m.dbl?[(m.from[0]+m.to[0])/2,m.from[1]]:null;
-  if(captured){ if(turn==='w')capW.push(captured); else capB.push(captured); }
-  lastMove=m; history.push(m);
-  moves.push((turn==='w'?'سفید':'سیاه')+' '+sqName(m.from[0],m.from[1])+'→'+sqName(m.to[0],m.to[1])+(captured?' ✕ '+UNI[captured.c][captured.t]:'')+(m.promo?' =♕':'')+(m.castle?' (قلعه)':''));
-  turn=turn==='w'?'b':'w';
+function inCheck(col) { const k = findKing(board, col); return k ? attacked(board, k[0], k[1], col === 'w' ? 'b' : 'w') : false; }
+function sqName(r, c) { return FILES[c] + (8 - r); }
+function applyMove(m) {
+  const { nb, captured } = doOn(board, m); board = nb;
+  if (m.piece === 'k') { if (turn === 'w') { castling.K = castling.Q = false; } else { castling.k = castling.q = false; } }
+  if (m.piece === 'r') {
+    if (m.from[0] === 7 && m.from[1] === 0) castling.Q = false; if (m.from[0] === 7 && m.from[1] === 7) castling.K = false;
+    if (m.from[0] === 0 && m.from[1] === 0) castling.q = false; if (m.from[0] === 0 && m.from[1] === 7) castling.k = false;
+  }
+  if (m.to[0] === 7 && m.to[1] === 0) castling.Q = false; if (m.to[0] === 7 && m.to[1] === 7) castling.K = false;
+  if (m.to[0] === 0 && m.to[1] === 0) castling.q = false; if (m.to[0] === 0 && m.to[1] === 7) castling.k = false;
+  ep = m.dbl ? [(m.from[0] + m.to[0]) / 2, m.from[1]] : null;
+  if (captured) { if (turn === 'w') capW.push(captured); else capB.push(captured); }
+  lastMove = m;
+  moves.push((turn === 'w' ? 'سفید' : 'سیاه') + ' ' + sqName(m.from[0], m.from[1]) + '→' + sqName(m.to[0], m.to[1]) + (captured ? ' ✕ ' + UNI[captured.c][captured.t] : '') + (m.promo ? ' =♕' : '') + (m.castle ? ' (قلعه)' : ''));
+  turn = turn === 'w' ? 'b' : 'w';
   updateChessStatus();
 }
-function updateChessStatus(){
-  const chk=inCheck(turn); checkSq=chk?findKing(board,turn):null;
-  const lm=legalMoves(turn);
-  const banner=document.getElementById('chessBanner');
-  if(lm.length===0){
-    over=true;
-    if(chk){ banner.textContent=turn==='w'?'🏆 کیش‌ومات! ربات برنده شد':'🏆 کیش‌ومات! شما برنده شدید! 🎉'; addScore(turn==='w'?0:10,turn==='b'); haptic('notify',turn==='w'?'error':'success'); }
-    else{ banner.textContent='🤝 پات! بازی مساوی شد.'; banner.classList.add('draw'); addScore(2,false); }
+function updateChessStatus() {
+  const chk = inCheck(turn); checkSq = chk ? findKing(board, turn) : null;
+  const lm = legalMoves(turn);
+  const banner = document.getElementById('chessBanner');
+  if (lm.length === 0) {
+    over = true;
+    if (chk) {
+      const playerWon = turn === 'b';
+      banner.textContent = playerWon ? '🏆 کیش‌ومات! شما برنده شدید! (+۱۰ امتیاز)' : '🏆 کیش‌ومات! ربات برنده شد';
+      addScore(playerWon ? 10 : 0, playerWon);
+      if (playerWon) burstConfetti();
+      haptic('notify', playerWon ? 'success' : 'error');
+    } else {
+      banner.textContent = '🤝 پات! بازی مساوی شد.';
+      banner.classList.add('draw');
+      addScore(2, false);
+    }
     banner.classList.add('show');
-  }else{
-    banner.className='banner';
-    document.getElementById('chessTurn').innerHTML=turn==='w'?'نوبت: شما (سفید) <span class="dotlive"></span>':'نوبت: ربات (سیاه) ⏳'+(chk?' — <span style="color:#e5484d">کیش!</span>':'');
-    if(turn==='w'&&chk)document.getElementById('chessTurn').innerHTML='نوبت: شما (سفید) — <span style="color:#e5484d">کیش!</span> <span class="dotlive"></span>';
+  } else {
+    banner.className = 'banner';
+    document.getElementById('chessTurn').innerHTML = turn === 'w'
+      ? 'نوبت: شما (سفید)' + (chk ? ' — <span style="color:var(--md-error)">کیش!</span>' : '') + ' <span class="pulse-dot"></span>'
+      : 'نوبت: ربات (سیاه) ⏳' + (chk ? ' — <span style="color:var(--md-error)">کیش!</span>' : '');
   }
-  document.getElementById('capByWhite').textContent=capW.map(p=>UNI[p.c][p.t]).join(' ');
-  document.getElementById('capByBlack').textContent=capB.map(p=>UNI[p.c][p.t]).join(' ');
-  document.getElementById('moveList').textContent=moves.length?moves.map((m,i)=>(i+1)+'. '+m).join('  |  '):'—';
+  document.getElementById('capByWhite').textContent = capW.map(p => UNI[p.c][p.t]).join(' ');
+  document.getElementById('capByBlack').textContent = capB.map(p => UNI[p.c][p.t]).join(' ');
+  document.getElementById('moveList').textContent = moves.length ? moves.map((m, i) => (i + 1) + '. ' + m).join('  |  ') : '—';
 }
-function botMove(){
-  if(over||turn!=='b')return;
-  const ms=legalMoves('b'); if(!ms.length){updateChessStatus();return;}
-  let best=null,bestScore=-1e9;
-  for(const m of ms){
-    const {nb,captured}=doOn(board,m);
-    let s=Math.random()*6;
-    if(captured)s+=VAL[captured.t];
-    if(m.promo)s+=900;
-    const bk=findKing(nb,'w');
-    if(bk&&attacked(nb,bk[0],bk[1],'b'))s+=50;
-    if(m.castle)s+=20;
-    if(s>bestScore){bestScore=s;best=m;}
+function botMove() {
+  if (over || turn !== 'b') return;
+  const ms = legalMoves('b'); if (!ms.length) { updateChessStatus(); return; }
+  let best = null, bestScore = -1e9;
+  for (const m of ms) {
+    const { nb, captured } = doOn(board, m);
+    let s = Math.random() * 6;
+    if (captured) s += VAL[captured.t];
+    if (m.promo) s += 900;
+    const bk = findKing(nb, 'w');
+    if (bk && attacked(nb, bk[0], bk[1], 'b')) s += 50;
+    if (m.castle) s += 20;
+    if (s > bestScore) { bestScore = s; best = m; }
   }
   applyMove(best); renderBoard();
+  playTone(420, 0.05);
 }
-function onSquare(r,c){
-  if(over||turn!=='w')return;
-  const p=board[r][c];
-  if(selected){
-    const m=legalSel.find(x=>x.to[0]===r&&x.to[1]===c);
-    if(m){ selected=null; legalSel=[]; const cap=board[m.to[0]][m.to[1]]||(m.ep?board[m.from[0]][m.to[1]]:null);
+function onSquare(r, c) {
+  if (over || turn !== 'w') return;
+  const p = board[r][c];
+  if (selected) {
+    const m = legalSel.find(x => x.to[0] === r && x.to[1] === c);
+    if (m) {
+      selected = null; legalSel = [];
+      const cap = board[m.to[0]][m.to[1]] || (m.ep ? board[m.from[0]][m.to[1]] : null);
       applyMove(m); renderBoard();
-      if(cap)haptic('notify','success'); else haptic('impact','light');
-      if(!over)setTimeout(()=>{botMove();},600); return; }
+      playTone(cap ? 680 : 500, 0.06);
+      haptic(cap ? 'notify' : 'impact', cap ? 'success' : 'light');
+      if (!over) setTimeout(() => botMove(), 520);
+      return;
+    }
   }
-  if(p&&p.c==='w'){ selected=[r,c]; legalSel=legalMoves('w').filter(m=>m.from[0]===r&&m.from[1]===c); haptic('select'); }
-  else{ selected=null; legalSel=[]; }
+  if (p && p.c === 'w') { selected = [r, c]; legalSel = legalMoves('w').filter(m => m.from[0] === r && m.from[1] === c); haptic('select'); }
+  else { selected = null; legalSel = []; }
   renderBoard();
 }
-function renderBoard(){
-  const el=document.getElementById('board'); el.innerHTML='';
-  const selMoves=legalSel||[];
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-    const d=document.createElement('div');
-    const p=board[r][c];
-    d.className='sq '+(((r+c)%2===0)?'light':'dark')+(p?' '+p.c:'');
-    d.setAttribute('role','gridcell');
-    if(selected&&selected[0]===r&&selected[1]===c)d.classList.add('sel');
-    if(lastMove&&((lastMove.from[0]===r&&lastMove.from[1]===c)||(lastMove.to[0]===r&&lastMove.to[1]===c)))d.classList.add('lastmove');
-    if(checkSq&&checkSq[0]===r&&checkSq[1]===c)d.classList.add('check');
-    const mv=selMoves.find(x=>x.to[0]===r&&x.to[1]===c);
-    if(mv){const s=document.createElement('span'); s.className=p?'ring':'dot'; d.appendChild(s);}
-    if(c===0){const co=document.createElement('span'); co.className='coord rank'; co.textContent=8-r; d.appendChild(co);}
-    if(r===7){const co=document.createElement('span'); co.className='coord file'; co.textContent=FILES[c]; d.appendChild(co);}
-    if(p){const sp=document.createElement('span'); sp.className='piece'; sp.textContent=UNI[p.c][p.t]; d.appendChild(sp);}
-    d.onclick=()=>onSquare(r,c);
+function renderBoard() {
+  const el = document.getElementById('board'); el.innerHTML = '';
+  const selMoves = legalSel || [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const d = document.createElement('div');
+    const p = board[r][c];
+    d.className = 'sq ' + (((r + c) % 2 === 0) ? 'light' : 'dark') + (p ? ' ' + p.c : '');
+    if (selected && selected[0] === r && selected[1] === c) d.classList.add('sel');
+    if (lastMove && ((lastMove.from[0] === r && lastMove.from[1] === c) || (lastMove.to[0] === r && lastMove.to[1] === c))) d.classList.add('lastmove');
+    if (checkSq && checkSq[0] === r && checkSq[1] === c) d.classList.add('check');
+    const mv = selMoves.find(x => x.to[0] === r && x.to[1] === c);
+    if (mv) { const s = document.createElement('span'); s.className = p ? 'ring' : 'dot'; d.appendChild(s); }
+    if (c === 0) { const co = document.createElement('span'); co.className = 'coord rank'; co.textContent = 8 - r; d.appendChild(co); }
+    if (r === 7) { const co = document.createElement('span'); co.className = 'coord file'; co.textContent = FILES[c]; d.appendChild(co); }
+    if (p) { const sp = document.createElement('span'); sp.className = 'piece'; sp.textContent = UNI[p.c][p.t]; d.appendChild(sp); }
+    d.onclick = () => onSquare(r, c);
     el.appendChild(d);
   }
-  document.getElementById('chessTurn').innerHTML=turn==='w'?'نوبت: شما (سفید) <span class="dotlive"></span>':'نوبت: ربات (سیاه) ⏳';
-  if(turn==='w'&&inCheck('w'))document.getElementById('chessTurn').innerHTML='نوبت: شما (سفید) — <span style="color:#e5484d">کیش!</span> <span class="dotlive"></span>';
 }
 
-/* ================= RPS ================= */
-const RPS={rock:'✊',paper:'✋',scissors:'✌️'};
-const RPS_FA={rock:'سنگ',paper:'کاغذ',scissors:'قیچی'};
-let rpsYou=0,rpsBotN=0,rpsRound=1,rpsBusy=false;
-function rpsPick(user,btn){
-  if(rpsBusy)return; rpsBusy=true; haptic('impact','medium');
-  document.querySelectorAll('.handbtn').forEach(b=>b.classList.remove('picked'));
-  if(btn)btn.classList.add('picked');
-  const bot=['rock','paper','scissors'][Math.floor(Math.random()*3)];
-  document.getElementById('rpsYouHand').textContent='❓';
-  document.getElementById('rpsBotHand').textContent='❓';
-  document.getElementById('rpsResult').textContent='';
-  const seq=['✊','✋','✌️']; let i=0;
-  const cd=document.getElementById('rpsCount'); cd.textContent=seq[0];
-  const iv=setInterval(()=>{
+/* ==========================================================================
+   5. ROCK PAPER SCISSORS
+   ========================================================================== */
+const RPS = { rock: '✊', paper: '✋', scissors: '✌️' };
+const RPS_FA = { rock: 'سنگ', paper: 'کاغذ', scissors: 'قیچی' };
+let rpsYou = 0, rpsBotN = 0, rpsRound = 1, rpsBusy = false;
+
+function rpsPick(user, btn) {
+  if (rpsBusy) return; rpsBusy = true; haptic('impact', 'medium'); playTone(520, 0.05);
+  document.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('picked'));
+  if (btn) btn.classList.add('picked');
+  const bot = ['rock', 'paper', 'scissors'][Math.floor(Math.random() * 3)];
+  const yOrb = document.getElementById('rpsYouHand');
+  const bOrb = document.getElementById('rpsBotHand');
+  yOrb.textContent = '❓'; bOrb.textContent = '❓';
+  yOrb.classList.remove('bounce'); bOrb.classList.remove('bounce');
+  document.getElementById('rpsResult').textContent = '';
+
+  const seq = ['سنگ...', 'کاغذ...', 'قیچی!'];
+  let i = 0;
+  const cd = document.getElementById('rpsCount');
+  cd.textContent = seq[0];
+  const iv = setInterval(() => {
     i++;
-    if(i<6){cd.textContent=seq[i%3];}
-    else{
-      clearInterval(iv); cd.textContent='🎉';
-      document.getElementById('rpsYouHand').textContent=RPS[user];
-      document.getElementById('rpsBotHand').textContent=RPS[bot];
+    if (i < seq.length) { cd.textContent = seq[i]; }
+    else {
+      clearInterval(iv); cd.textContent = '✨';
+      yOrb.textContent = RPS[user]; bOrb.textContent = RPS[bot];
+      yOrb.classList.add('bounce'); bOrb.classList.add('bounce');
       let res;
-      if(user===bot)res='🤝 مساوی شد!';
-      else if((user==='rock'&&bot==='scissors')||(user==='paper'&&bot==='rock')||(user==='scissors'&&bot==='paper')){rpsYou++;res='🎉 تو بردی این دور را!';}
-      else{rpsBotN++;res='😅 ربات این دور را برد.';}
-      document.getElementById('rpsYou').textContent=fa(rpsYou);
-      document.getElementById('rpsBot').textContent=fa(rpsBotN);
-      if(rpsYou===2||rpsBotN===2){
-        const win=rpsYou===2;
-        document.getElementById('rpsResult').textContent=win?'🏆 تو برنده نهایی شدی! +۱۰ امتیاز':'🤖 ربات برنده نهایی شد. دوباره تلاش کن!';
-        addScore(win?10:2,win); haptic('notify',win?'success':'error'); rpsBusy=false;
-      }else{
-        rpsRound++; document.getElementById('rpsRound').textContent=fa(rpsRound);
-        document.getElementById('rpsResult').textContent=res+' ('+RPS_FA[user]+' در برابر '+RPS_FA[bot]+') — دور بعد را انتخاب کن.';
-        haptic('impact','light'); rpsBusy=false;
+      if (user === bot) res = '🤝 مساوی شد!';
+      else if ((user === 'rock' && bot === 'scissors') || (user === 'paper' && bot === 'rock') || (user === 'scissors' && bot === 'paper')) { rpsYou++; res = '🎉 تو این دور را بردی!'; }
+      else { rpsBotN++; res = '😅 ربات این دور را برد.'; }
+      document.getElementById('rpsYou').textContent = fa(rpsYou);
+      document.getElementById('rpsBot').textContent = fa(rpsBotN);
+
+      if (rpsYou === 2 || rpsBotN === 2) {
+        const win = rpsYou === 2;
+        document.getElementById('rpsResult').textContent = win ? '🏆 برنده نهایی شدی! (+۱۰ امتیاز)' : '🤖 ربات برنده نهایی شد.';
+        addScore(win ? 10 : 2, win);
+        if (win) burstConfetti();
+        haptic('notify', win ? 'success' : 'error');
+        rpsBusy = false;
+      } else {
+        rpsRound++; document.getElementById('rpsRound').textContent = fa(rpsRound);
+        document.getElementById('rpsResult').textContent = res + ' (' + RPS_FA[user] + ' در برابر ' + RPS_FA[bot] + ')';
+        haptic('impact', 'light'); rpsBusy = false;
       }
     }
-  },550);
-}
-function rpsReset(){rpsYou=0;rpsBotN=0;rpsRound=1;rpsBusy=false;
-  document.getElementById('rpsYou').textContent='۰';document.getElementById('rpsBot').textContent='۰';
-  document.getElementById('rpsRound').textContent='۱';document.getElementById('rpsCount').textContent='؟';
-  document.getElementById('rpsYouHand').textContent='❓';document.getElementById('rpsBotHand').textContent='❓';
-  document.getElementById('rpsResult').textContent='';document.querySelectorAll('.handbtn').forEach(b=>b.classList.remove('picked'));}
-
-/* ================= GUESS ================= */
-let guessTarget=42,guessTries=0;
-function newGuessGame(){guessTarget=Math.floor(Math.random()*100)+1;guessTries=0;
-  document.getElementById('guessCount').textContent='۰';document.getElementById('guessHint').textContent='';
-  const gi=document.getElementById('guessInput'); if(gi)gi.value='';}
-function doGuess(){
-  const gi=document.getElementById('guessInput');
-  const v=gi?+gi.value:NaN;
-  if(!v||v<1||v>100){document.getElementById('guessHint').textContent='⚠️ یک عدد بین ۱ تا ۱۰۰ بنویس.';return;}
-  guessTries++; document.getElementById('guessCount').textContent=fa(guessTries);
-  if(v===guessTarget){document.getElementById('guessHint').textContent='🎉 آفرین! درست حدس زدی: '+fa(guessTarget)+' — در '+fa(guessTries)+' تلاش! +۵ امتیاز'; addScore(5,true); haptic('notify','success');}
-  else if(v<guessTarget){document.getElementById('guessHint').textContent='📈 عدد من بزرگ‌تر است! بالاتر حدس بزن.'; haptic('impact','light');}
-  else{document.getElementById('guessHint').textContent='📉 عدد من کوچک‌تر است! پایین‌تر حدس بزن.'; haptic('impact','light');}
+  }, 360);
 }
 
-/* ================= QUIZ ================= */
-const QUIZ=[
- {q:'پایتخت ایران کدام شهر است؟',o:['اصفهان','تهران','شیراز','تبریز'],a:1},
- {q:'بزرگ‌ترین سیاره منظومه شمسی کدام است؟',o:['مریخ','زحل','مشتری','زمین'],a:2},
- {q:'کدام حیوان سریع‌ترین حیوان خشکی است؟',o:['شیر','اسب','یوزپلنگ','آهو'],a:2},
- {q:'رودخانه نیل در کدام قاره است؟',o:['آسیا','اروپا','آفریقا','آمریکا'],a:2},
- {q:'چند سیاره در منظومه شمسی وجود دارد؟',o:['۷','۸','۹','۱۰'],a:1},
- {q:'کدام گاز بیشتر حجم هوای زمین را تشکیل می‌دهد؟',o:['اکسیژن','هیدروژن','دی‌اکسید کربن','نیتروژن'],a:3},
- {q:'نویسنده شاهنامه کیست؟',o:['حافظ','سعدی','فردوسی','مولانا'],a:2},
- {q:'کوچک‌ترین عدد اول کدام است؟',o:['۱','۲','۳','۰'],a:1},
-];
-let quizIdx=0,quizScore=0,quizAnswered=false;
-function quizStart(){quizIdx=0;quizScore=0;document.getElementById('quizScore').textContent='۰';
-  const qr=document.getElementById('quizRestart'); if(qr)qr.style.display='none'; quizShow();}
-function quizShow(){quizAnswered=false;
-  document.getElementById('quizProgress').textContent='سوال '+fa(quizIdx+1)+' از '+fa(QUIZ.length);
-  document.getElementById('quizQ').textContent=QUIZ[quizIdx].q;
-  document.getElementById('quizFeedback').textContent='';
-  const qn=document.getElementById('quizNext'); if(qn)qn.style.display='none';
-  const box=document.getElementById('quizOpts'); box.innerHTML='';
-  QUIZ[quizIdx].o.forEach((opt,i)=>{
-    const b=document.createElement('button'); b.className='opt'; b.textContent=opt;
-    b.onclick=()=>quizAnswer(i,b); box.appendChild(b);
-  });
+function rpsReset() {
+  rpsYou = 0; rpsBotN = 0; rpsRound = 1; rpsBusy = false;
+  document.getElementById('rpsYou').textContent = '۰'; document.getElementById('rpsBot').textContent = '۰';
+  document.getElementById('rpsRound').textContent = '۱'; document.getElementById('rpsCount').textContent = 'آماده‌ای؟';
+  document.getElementById('rpsYouHand').textContent = '❓'; document.getElementById('rpsBotHand').textContent = '❓';
+  document.getElementById('rpsResult').textContent = '';
+  document.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('picked'));
 }
-function quizAnswer(i,btn){
-  if(quizAnswered)return; quizAnswered=true;
-  const correct=QUIZ[quizIdx].a;
-  document.querySelectorAll('#quizOpts .opt').forEach((b,j)=>{
-    b.disabled=true; if(j===correct)b.classList.add('correct'); if(j===i&&j!==correct)b.classList.add('wrong');
-  });
-  if(i===correct){quizScore++;document.getElementById('quizScore').textContent=fa(quizScore);
-    document.getElementById('quizFeedback').textContent='✅ درست است!'; haptic('notify','success');}
-  else{document.getElementById('quizFeedback').textContent='❌ پاسخ درست: '+QUIZ[quizIdx].o[correct]; haptic('notify','error');}
-  if(quizIdx<QUIZ.length-1){const qn=document.getElementById('quizNext'); if(qn)qn.style.display='inline-flex';}
-  else{
-    document.getElementById('quizFeedback').textContent+=' — پایان کوئیز! امتیاز تو: '+fa(quizScore)+' از '+fa(QUIZ.length);
-    addScore(quizScore,quizScore>=5);
-    const qr=document.getElementById('quizRestart'); if(qr)qr.style.display='inline-flex';
+
+/* ==========================================================================
+   6. GUESS THE NUMBER
+   ========================================================================== */
+let guessTarget = 42, guessTries = 0;
+function newGuessGame() {
+  guessTarget = Math.floor(Math.random() * 100) + 1; guessTries = 0;
+  document.getElementById('guessCount').textContent = '۰';
+  document.getElementById('guessHint').textContent = '';
+  document.getElementById('guessInput').value = '';
+  document.getElementById('radarFill').style.width = '10%';
+}
+function doGuess() {
+  const v = +document.getElementById('guessInput').value;
+  if (!v || v < 1 || v > 100) { document.getElementById('guessHint').textContent = '⚠️ یک عدد بین ۱ تا ۱۰۰ وارد کن.'; return; }
+  guessTries++;
+  document.getElementById('guessCount').textContent = fa(guessTries);
+  const diff = Math.abs(guessTarget - v);
+  document.getElementById('radarFill').style.width = Math.max(12, 100 - diff) + '%';
+
+  if (v === guessTarget) {
+    document.getElementById('guessHint').textContent = '🎉 آفرین! عدد دقیق ' + fa(guessTarget) + ' بود! (+۵ امتیاز)';
+    addScore(5, true); burstConfetti(); haptic('notify', 'success');
+  } else if (v < guessTarget) {
+    document.getElementById('guessHint').textContent = (diff <= 10 ? '🔥 خیلی نزدیکی! ' : '📈 ') + 'عدد من بزرگ‌تر است!';
+    playTone(480, 0.05); haptic('impact', 'light');
+  } else {
+    document.getElementById('guessHint').textContent = (diff <= 10 ? '🔥 خیلی نزدیکی! ' : '📉 ') + 'عدد من کوچک‌تر است!';
+    playTone(420, 0.05); haptic('impact', 'light');
   }
 }
-function quizNext(){quizIdx++;quizShow();}
 
-/* ================= DICE ================= */
-const DICE=['⚀','⚁','⚂','⚃','⚄','⚅']; let diceBest=0;
-function rollDice(){
-  haptic('impact','medium');
-  const face=document.getElementById('diceFace'); face.classList.add('rolling');
-  let n=0; const iv=setInterval(()=>{
-    face.textContent=DICE[Math.floor(Math.random()*6)]; n++;
-    if(n>=12){clearInterval(iv); face.classList.remove('rolling');
-      const v=Math.floor(Math.random()*6)+1; face.textContent=DICE[v-1];
-      document.getElementById('diceResult').textContent='🎲 نتیجه: '+fa(v)+(v===6?' — شش! آفرین! 🎉':'');
-      if(v>diceBest){diceBest=v;document.getElementById('diceBest').textContent=fa(v);}
-      if(v===6){addScore(3,false); haptic('notify','success');}
-    }
-  },90);
+/* ==========================================================================
+   7. TRUE 3D DICE
+   ========================================================================== */
+let diceBest = 0, diceBusy = false, diceSpins = 0;
+const FACE_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+
+function rollDice() {
+  if (diceBusy) return;
+  diceBusy = true;
+  haptic('impact', 'medium');
+  playTone(520, 0.06);
+  const val = Math.floor(Math.random() * 6) + 1;
+  diceSpins += 2;
+  const [rx, ry] = FACE_ROT[val];
+  document.getElementById('diceCube').style.transform = `rotateX(${rx + diceSpins * 360}deg) rotateY(${ry + diceSpins * 360}deg)`;
+
+  setTimeout(() => {
+    document.getElementById('diceResult').textContent = '🎲 عدد تاس: ' + fa(val) + (val === 6 ? ' — شش! جایزه +۳ امتیاز 🎉' : '');
+    if (val > diceBest) { diceBest = val; document.getElementById('diceBest').textContent = fa(val); }
+    if (val === 6) { addScore(3, false); burstConfetti(); haptic('notify', 'success'); playTone(780, 0.14); }
+    diceBusy = false;
+  }, 1100);
 }
 
-/* ---------- M3 ripple (pure JS, no library) ---------- */
-document.addEventListener('pointerdown',function(e){
-  const t=e.target.closest('.btn,.nav-dest,.opt,.handbtn,.tgbtn');
-  if(!t)return;
-  const rect=t.getBoundingClientRect();
-  const size=Math.max(rect.width,rect.height)*2.2;
-  const s=document.createElement('span'); s.className='ripple';
-  s.style.width=s.style.height=size+'px';
-  s.style.left=(e.clientX-rect.left-size/2)+'px';
-  s.style.top=(e.clientY-rect.top-size/2)+'px';
-  t.appendChild(s);
-  setTimeout(function(){s.remove();},650);
-});
+/* ==========================================================================
+   8. QUIZ
+   ========================================================================== */
+const QUIZ = [
+  { q: 'پایتخت ایران کدام شهر است؟', o: ['اصفهان', 'تهران', 'شیراز', 'تبریز'], a: 1 },
+  { q: 'بزرگ‌ترین سیاره منظومه شمسی کدام است؟', o: ['مریخ', 'زحل', 'مشتری', 'زمین'], a: 2 },
+  { q: 'کدام حیوان سریع‌ترین حیوان خشکی است؟', o: ['شیر', 'اسب', 'یوزپلنگ', 'آهو'], a: 2 },
+  { q: 'رودخانه نیل در کدام قاره است؟', o: ['آسیا', 'اروپا', 'آفریقا', 'آمریکا'], a: 2 },
+  { q: 'چند سیاره در منظومه شمسی وجود دارد؟', o: ['۷', '۸', '۹', '۱۰'], a: 1 },
+  { q: 'کدام گاز بیشتر حجم هوای زمین را تشکیل می‌دهد؟', o: ['اکسیژن', 'هیدروژن', 'دی‌اکسید کربن', 'نیتروژن'], a: 3 },
+  { q: 'نویسنده شاهنامه کیست؟', o: ['حافظ', 'سعدی', 'فردوسی', 'مولانا'], a: 2 },
+  { q: 'کوچک‌ترین عدد اول کدام است؟', o: ['۱', '۲', '۳', '۰'], a: 1 },
+];
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
 
-/* ---------- init ---------- */
+function quizStart() {
+  quizIdx = 0; quizScore = 0;
+  document.getElementById('quizScore').textContent = '۰';
+  document.getElementById('quizRestart').style.display = 'none';
+  quizShow();
+}
+function quizShow() {
+  quizAnswered = false;
+  document.getElementById('quizProgress').textContent = 'سوال ' + fa(quizIdx + 1) + ' از ' + fa(QUIZ.length);
+  document.getElementById('quizBarFill').style.width = (((quizIdx + 1) / QUIZ.length) * 100) + '%';
+  document.getElementById('quizQ').textContent = QUIZ[quizIdx].q;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').style.display = 'none';
+  const box = document.getElementById('quizOpts'); box.innerHTML = '';
+  QUIZ[quizIdx].o.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn m3-ripple';
+    b.textContent = opt;
+    b.onclick = () => quizAnswer(i);
+    box.appendChild(b);
+  });
+}
+function quizAnswer(i) {
+  if (quizAnswered) return; quizAnswered = true;
+  const correct = QUIZ[quizIdx].a;
+  document.querySelectorAll('#quizOpts .opt-btn').forEach((b, j) => {
+    b.disabled = true;
+    if (j === correct) b.classList.add('correct');
+    if (j === i && j !== correct) b.classList.add('wrong');
+  });
+  if (i === correct) {
+    quizScore++;
+    document.getElementById('quizScore').textContent = fa(quizScore);
+    document.getElementById('quizFeedback').textContent = '✅ عالی! پاسخ کاملاً درست است.';
+    playTone(720, 0.08);
+    haptic('notify', 'success');
+  } else {
+    document.getElementById('quizFeedback').textContent = '❌ پاسخ درست: ' + QUIZ[quizIdx].o[correct];
+    playTone(300, 0.1);
+    haptic('notify', 'error');
+  }
+  if (quizIdx < QUIZ.length - 1) {
+    document.getElementById('quizNext').style.display = 'inline-flex';
+  } else {
+    document.getElementById('quizFeedback').textContent += ' — پایان چالش! امتیاز: ' + fa(quizScore) + ' از ' + fa(QUIZ.length);
+    addScore(quizScore, quizScore >= 5);
+    if (quizScore >= 5) burstConfetti();
+    document.getElementById('quizRestart').style.display = 'inline-flex';
+  }
+}
+function quizNext() { quizIdx++; quizShow(); }
+
+/* ==========================================================================
+   INIT
+   ========================================================================== */
+const ss = document.getElementById('soundSwitch');
+if (ss) ss.classList.toggle('on', soundEnabled);
+const giEl = document.getElementById('guessInput');
+if (giEl) giEl.addEventListener('keydown', e => { if (e.key === 'Enter') doGuess(); });
 saveScore();
 newChessGame();
 newGuessGame();
